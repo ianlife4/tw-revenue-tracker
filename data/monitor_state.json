@@ -1,8 +1,44 @@
 {
   "period_year": 2026,
   "period_month": 11,
-  "stocks": {},
-  "last_check": "12-01 19:11:31",
-  "last_new_filing": "",
-  "total_filed": 0
+  "stocks": {
+    "6717": {
+      "first_seen": "12-02 00:40",
+      "market": "pub",
+      "stock_name": "智慧光"
+    },
+    "6518": {
+      "first_seen": "12-02 00:40",
+      "market": "emerging",
+      "stock_name": "康科特"
+    },
+    "7878": {
+      "first_seen": "12-02 00:40",
+      "market": "emerging",
+      "stock_name": "藥祇"
+    },
+    "6772": {
+      "first_seen": "12-02 00:40",
+      "market": "pub",
+      "stock_name": "錫安生技"
+    },
+    "7972": {
+      "first_seen": "12-02 00:40",
+      "market": "emerging",
+      "stock_name": "三福生醫"
+    },
+    "6610": {
+      "first_seen": "12-02 00:40",
+      "market": "emerging",
+      "stock_name": "安成生技"
+    },
+    "3572": {
+      "first_seen": "12-02 00:40",
+      "market": "pub",
+      "stock_name": "宏芯科技"
+    }
+  },
+  "last_check": "12-02 00:40:22",
+  "last_new_filing": "12-02 00:40:22",
+  "total_filed": 7
 }
