@@ -314355,5 +314355,61 @@
     "stock_name": "東生華",
     "market": "otc",
     "current_filing_date": "2026-12-04"
+  },
+  "3090_11": {
+    "stock_id": "3090",
+    "historical_highs": [
+      {
+        "t_date": "2022-12-02",
+        "t_close": 42.05,
+        "t1_date": "2022-12-05",
+        "t1_close": 42.13,
+        "t1_pct": 0.19,
+        "year": 2022,
+        "month": 11,
+        "revenue": 891003000.0
+      },
+      {
+        "t_date": "2023-12-04",
+        "t_close": 52.29,
+        "t1_date": "2023-12-05",
+        "t1_close": 52.02,
+        "t1_pct": -0.51,
+        "year": 2023,
+        "month": 11,
+        "revenue": 1002610000.0
+      },
+      {
+        "t_date": "2024-12-04",
+        "t_close": 72.57,
+        "t1_date": "2024-12-05",
+        "t1_close": 71.54,
+        "t1_pct": -1.41,
+        "year": 2024,
+        "month": 11,
+        "revenue": 1112385000.0
+      },
+      {
+        "t_date": "2025-12-04",
+        "t_close": 85.68,
+        "t1_date": "2025-12-05",
+        "t1_close": 86.27,
+        "t1_pct": 0.69,
+        "year": 2025,
+        "month": 11,
+        "revenue": 1283431000.0
+      }
+    ],
+    "avg_t1": -0.26,
+    "median_t1": 0.19,
+    "max_t1": 0.69,
+    "min_t1": -1.41,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 4,
+    "cached_at": "2026-12-04T11:15:51.213444",
+    "stock_name": "日電貿",
+    "market": "sii",
+    "current_filing_date": "2026-12-04"
   }
 }
