@@ -314411,5 +314411,61 @@
     "stock_name": "日電貿",
     "market": "sii",
     "current_filing_date": "2026-12-04"
+  },
+  "6703_11": {
+    "stock_id": "6703",
+    "historical_highs": [
+      {
+        "t_date": "2022-12-05",
+        "t_close": 51.94,
+        "t1_date": "2022-12-06",
+        "t1_close": 53.36,
+        "t1_pct": 2.72,
+        "year": 2022,
+        "month": 11,
+        "revenue": 290653000.0
+      },
+      {
+        "t_date": "2023-12-05",
+        "t_close": 205.18,
+        "t1_date": "2023-12-06",
+        "t1_close": 211.83,
+        "t1_pct": 3.24,
+        "year": 2023,
+        "month": 11,
+        "revenue": 510145000.0
+      },
+      {
+        "t_date": "2024-12-05",
+        "t_close": 118.31,
+        "t1_date": "2024-12-06",
+        "t1_close": 118.31,
+        "t1_pct": 0.0,
+        "year": 2024,
+        "month": 11,
+        "revenue": 513458000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 94.27,
+        "t1_date": "2025-12-08",
+        "t1_close": 96.89,
+        "t1_pct": 2.78,
+        "year": 2025,
+        "month": 11,
+        "revenue": 533598000.0
+      }
+    ],
+    "avg_t1": 2.19,
+    "median_t1": 2.78,
+    "max_t1": 3.24,
+    "min_t1": 0.0,
+    "hit_rate": 75.0,
+    "count": 4,
+    "typical_filing_day": 5,
+    "cached_at": "2026-12-04T21:02:27.955434",
+    "stock_name": "軒郁",
+    "market": "otc",
+    "current_filing_date": "2026-12-05"
   }
 }
