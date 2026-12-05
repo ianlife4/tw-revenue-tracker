@@ -314467,5 +314467,117 @@
     "stock_name": "軒郁",
     "market": "otc",
     "current_filing_date": "2026-12-05"
+  },
+  "6446_11": {
+    "stock_id": "6446",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-03",
+        "t_close": 194.7,
+        "t1_date": "2021-12-06",
+        "t1_close": 213.9,
+        "t1_pct": 9.86,
+        "year": 2021,
+        "month": 11,
+        "revenue": 225350000.0
+      },
+      {
+        "t_date": "2022-12-05",
+        "t_close": 425.1,
+        "t1_date": "2022-12-06",
+        "t1_close": 429.15,
+        "t1_pct": 0.95,
+        "year": 2022,
+        "month": 11,
+        "revenue": 315947000.0
+      },
+      {
+        "t_date": "2023-12-05",
+        "t_close": 296.76,
+        "t1_date": "2023-12-06",
+        "t1_close": 275.31,
+        "t1_pct": -7.23,
+        "year": 2023,
+        "month": 11,
+        "revenue": 424890000.0
+      },
+      {
+        "t_date": "2024-12-05",
+        "t_close": 485.02,
+        "t1_date": "2024-12-06",
+        "t1_close": 479.36,
+        "t1_pct": -1.17,
+        "year": 2024,
+        "month": 11,
+        "revenue": 1015187000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 461.96,
+        "t1_date": "2025-12-08",
+        "t1_close": 459.26,
+        "t1_pct": -0.58,
+        "year": 2025,
+        "month": 11,
+        "revenue": 1553400000.0
+      }
+    ],
+    "avg_t1": 0.37,
+    "median_t1": -0.58,
+    "max_t1": 9.86,
+    "min_t1": -7.23,
+    "hit_rate": 40.0,
+    "count": 5,
+    "typical_filing_day": 5,
+    "cached_at": "2026-12-05T03:42:42.012637",
+    "stock_name": "藥華藥",
+    "market": "sii",
+    "current_filing_date": "2026-12-05"
+  },
+  "3491_11": {
+    "stock_id": "3491",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-03",
+        "t_close": 148.03,
+        "t1_date": "2021-12-06",
+        "t1_close": 150.77,
+        "t1_pct": 1.85,
+        "year": 2021,
+        "month": 11,
+        "revenue": 180560000.0
+      },
+      {
+        "t_date": "2024-12-05",
+        "t_close": 308.19,
+        "t1_date": "2024-12-06",
+        "t1_close": 299.4,
+        "t1_pct": -2.85,
+        "year": 2024,
+        "month": 11,
+        "revenue": 193482000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 526.23,
+        "t1_date": "2025-12-08",
+        "t1_close": 577.96,
+        "t1_pct": 9.83,
+        "year": 2025,
+        "month": 11,
+        "revenue": 285198000.0
+      }
+    ],
+    "avg_t1": 2.94,
+    "median_t1": 1.85,
+    "max_t1": 9.83,
+    "min_t1": -2.85,
+    "hit_rate": 66.7,
+    "count": 3,
+    "typical_filing_day": 5,
+    "cached_at": "2026-12-05T03:42:45.712854",
+    "stock_name": "昇達科",
+    "market": "otc",
+    "current_filing_date": "2026-12-05"
   }
 }
