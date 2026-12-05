@@ -1631,9 +1631,34 @@
       "first_seen": "12-05 11:42",
       "market": "sii",
       "stock_name": "藥華藥"
+    },
+    "6821": {
+      "first_seen": "12-05 16:28",
+      "market": "otc",
+      "stock_name": "聯寶"
+    },
+    "8114": {
+      "first_seen": "12-05 16:28",
+      "market": "sii",
+      "stock_name": "振樺電"
+    },
+    "2258": {
+      "first_seen": "12-05 16:28",
+      "market": "tib",
+      "stock_name": "鴻華先進-創"
+    },
+    "2317": {
+      "first_seen": "12-05 16:28",
+      "market": "sii",
+      "stock_name": "鴻海"
+    },
+    "1599": {
+      "first_seen": "12-05 16:28",
+      "market": "otc",
+      "stock_name": "宏佳騰"
     }
   },
-  "last_check": "12-05 11:48:42",
-  "last_new_filing": "12-05 11:42:31",
-  "total_filed": 326
+  "last_check": "12-05 16:28:27",
+  "last_new_filing": "12-05 16:28:27",
+  "total_filed": 331
 }

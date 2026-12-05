@@ -314579,5 +314579,57 @@
     "stock_name": "昇達科",
     "market": "otc",
     "current_filing_date": "2026-12-05"
+  },
+  "2258_11": {
+    "stock_id": "2258",
+    "historical_highs": [
+      {
+        "t_date": "2024-12-05",
+        "t_close": 41.5,
+        "t1_date": "2024-12-06",
+        "t1_close": 41.05,
+        "t1_pct": -1.08,
+        "year": 2024,
+        "month": 11,
+        "revenue": 510066000.0
+      }
+    ],
+    "avg_t1": -1.08,
+    "median_t1": -1.08,
+    "max_t1": -1.08,
+    "min_t1": -1.08,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 5,
+    "cached_at": "2026-12-05T08:28:35.814073",
+    "stock_name": "鴻華先進-創",
+    "market": "tib",
+    "current_filing_date": "2026-12-05"
+  },
+  "2317_11": {
+    "stock_id": "2317",
+    "historical_highs": [
+      {
+        "t_date": "2025-12-05",
+        "t_close": 224.32,
+        "t1_date": "2025-12-08",
+        "t1_close": 225.29,
+        "t1_pct": 0.43,
+        "year": 2025,
+        "month": 11,
+        "revenue": 844275843000.0
+      }
+    ],
+    "avg_t1": 0.43,
+    "median_t1": 0.43,
+    "max_t1": 0.43,
+    "min_t1": 0.43,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 5,
+    "cached_at": "2026-12-05T08:28:38.673721",
+    "stock_name": "鴻海",
+    "market": "sii",
+    "current_filing_date": "2026-12-05"
   }
 }
