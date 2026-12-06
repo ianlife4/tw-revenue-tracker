@@ -1696,9 +1696,19 @@
       "first_seen": "12-06 21:45",
       "market": "sii",
       "stock_name": "鈺邦"
+    },
+    "3323": {
+      "first_seen": "12-07 05:59",
+      "market": "otc",
+      "stock_name": "加百裕"
+    },
+    "7846": {
+      "first_seen": "12-07 05:59",
+      "market": "emerging",
+      "stock_name": "德揚"
     }
   },
-  "last_check": "12-06 21:45:32",
-  "last_new_filing": "12-06 21:45:32",
-  "total_filed": 339
+  "last_check": "12-07 05:59:09",
+  "last_new_filing": "12-07 05:59:09",
+  "total_filed": 341
 }
