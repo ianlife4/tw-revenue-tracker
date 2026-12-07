@@ -315117,5 +315117,4129 @@
     "stock_name": "博來科技",
     "market": "emerging",
     "current_filing_date": "2026-12-04"
+  },
+  "2337_11": {
+    "stock_id": "2337",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 36.97,
+        "t1_date": "2021-12-08",
+        "t1_close": 36.66,
+        "t1_pct": -0.83,
+        "year": 2021,
+        "month": 11,
+        "revenue": 4737579000.0
+      }
+    ],
+    "avg_t1": -0.83,
+    "median_t1": -0.83,
+    "max_t1": -0.83,
+    "min_t1": -0.83,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:58:42.515437",
+    "stock_name": "旺宏",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "8422_11": {
+    "stock_id": "8422",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 18.75,
+        "t1_date": "2021-12-08",
+        "t1_close": 18.75,
+        "t1_pct": 0.0,
+        "year": 2021,
+        "month": 11,
+        "revenue": 294300000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 14.82,
+        "t1_date": "2022-12-08",
+        "t1_close": 14.58,
+        "t1_pct": -1.66,
+        "year": 2022,
+        "month": 11,
+        "revenue": 536401000.0
+      }
+    ],
+    "avg_t1": -0.83,
+    "median_t1": 0.0,
+    "max_t1": 0.0,
+    "min_t1": -1.66,
+    "hit_rate": 0.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:58:44.204451",
+    "stock_name": "可寧衛*",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6973_11": {
+    "stock_id": "6973",
+    "historical_highs": [
+      {
+        "t_date": "2024-12-06",
+        "t_close": 41.45,
+        "t1_date": "2024-12-09",
+        "t1_close": 41.25,
+        "t1_pct": -0.48,
+        "year": 2024,
+        "month": 11,
+        "revenue": 4908000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 39.05,
+        "t1_date": "2025-12-08",
+        "t1_close": 38.8,
+        "t1_pct": -0.64,
+        "year": 2025,
+        "month": 11,
+        "revenue": 5049000.0
+      }
+    ],
+    "avg_t1": -0.56,
+    "median_t1": -0.48,
+    "max_t1": -0.48,
+    "min_t1": -0.64,
+    "hit_rate": 0.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:58:46.002454",
+    "stock_name": "永立榮",
+    "market": "emerging",
+    "current_filing_date": "2026-12-07"
+  },
+  "4542_11": {
+    "stock_id": "4542",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 24.52,
+        "t1_date": "2021-12-08",
+        "t1_close": 24.38,
+        "t1_pct": -0.56,
+        "year": 2021,
+        "month": 11,
+        "revenue": 79281000.0
+      }
+    ],
+    "avg_t1": -0.56,
+    "median_t1": -0.56,
+    "max_t1": -0.56,
+    "min_t1": -0.56,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:58:46.866752",
+    "stock_name": "科嶠",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "3260_11": {
+    "stock_id": "3260",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 69.11,
+        "t1_date": "2021-12-08",
+        "t1_close": 69.11,
+        "t1_pct": 0.0,
+        "year": 2021,
+        "month": 11,
+        "revenue": 3576320000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 85.54,
+        "t1_date": "2023-12-08",
+        "t1_close": 88.51,
+        "t1_pct": 3.48,
+        "year": 2023,
+        "month": 11,
+        "revenue": 4094655000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 163.56,
+        "t1_date": "2025-12-08",
+        "t1_close": 167.25,
+        "t1_pct": 2.26,
+        "year": 2025,
+        "month": 11,
+        "revenue": 5597912000.0
+      }
+    ],
+    "avg_t1": 1.91,
+    "median_t1": 2.26,
+    "max_t1": 3.48,
+    "min_t1": 0.0,
+    "hit_rate": 66.7,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:58:49.395218",
+    "stock_name": "威剛",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "7752_11": {
+    "stock_id": "7752",
+    "historical_highs": [
+      {
+        "t_date": "2025-12-05",
+        "t_close": 68.0,
+        "t1_date": "2025-12-08",
+        "t1_close": 67.3,
+        "t1_pct": -1.03,
+        "year": 2025,
+        "month": 11,
+        "revenue": 199323000.0
+      }
+    ],
+    "avg_t1": -1.03,
+    "median_t1": -1.03,
+    "max_t1": -1.03,
+    "min_t1": -1.03,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:58:49.902805",
+    "stock_name": "世紀樺欣",
+    "market": "emerging",
+    "current_filing_date": "2026-12-07"
+  },
+  "2059_11": {
+    "stock_id": "2059",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 453.03,
+        "t1_date": "2021-12-08",
+        "t1_close": 457.68,
+        "t1_pct": 1.03,
+        "year": 2021,
+        "month": 11,
+        "revenue": 604776000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 379.62,
+        "t1_date": "2022-12-08",
+        "t1_close": 378.19,
+        "t1_pct": -0.38,
+        "year": 2022,
+        "month": 11,
+        "revenue": 654596000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 1552.27,
+        "t1_date": "2024-12-09",
+        "t1_close": 1552.27,
+        "t1_pct": 0.0,
+        "year": 2024,
+        "month": 11,
+        "revenue": 1013472000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 3447.84,
+        "t1_date": "2025-12-08",
+        "t1_close": 3522.58,
+        "t1_pct": 2.17,
+        "year": 2025,
+        "month": 11,
+        "revenue": 1659348000.0
+      }
+    ],
+    "avg_t1": 0.7,
+    "median_t1": 1.03,
+    "max_t1": 2.17,
+    "min_t1": -0.38,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:58:51.973645",
+    "stock_name": "川湖",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6834_11": {
+    "stock_id": "6834",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 35.94,
+        "t1_date": "2021-12-08",
+        "t1_close": 35.71,
+        "t1_pct": -0.63,
+        "year": 2021,
+        "month": 11,
+        "revenue": 117333000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 31.73,
+        "t1_date": "2024-12-09",
+        "t1_close": 34.87,
+        "t1_pct": 9.88,
+        "year": 2024,
+        "month": 11,
+        "revenue": 126635000.0
+      }
+    ],
+    "avg_t1": 4.62,
+    "median_t1": 9.88,
+    "max_t1": 9.88,
+    "min_t1": -0.63,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:58:53.170451",
+    "stock_name": "天二科技",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "8996_11": {
+    "stock_id": "8996",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 55.73,
+        "t1_date": "2021-12-08",
+        "t1_close": 56.76,
+        "t1_pct": 1.85,
+        "year": 2021,
+        "month": 11,
+        "revenue": 191649000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 157.78,
+        "t1_date": "2022-12-08",
+        "t1_close": 164.51,
+        "t1_pct": 4.27,
+        "year": 2022,
+        "month": 11,
+        "revenue": 308885000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 254.59,
+        "t1_date": "2023-12-08",
+        "t1_close": 240.07,
+        "t1_pct": -5.7,
+        "year": 2023,
+        "month": 11,
+        "revenue": 339390000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 526.15,
+        "t1_date": "2025-12-08",
+        "t1_close": 492.33,
+        "t1_pct": -6.43,
+        "year": 2025,
+        "month": 11,
+        "revenue": 682097000.0
+      }
+    ],
+    "avg_t1": -1.5,
+    "median_t1": 1.85,
+    "max_t1": 4.27,
+    "min_t1": -6.43,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:58:56.257394",
+    "stock_name": "高力",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3029_11": {
+    "stock_id": "3029",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 33.34,
+        "t1_date": "2021-12-08",
+        "t1_close": 33.3,
+        "t1_pct": -0.11,
+        "year": 2021,
+        "month": 11,
+        "revenue": 941908000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 32.61,
+        "t1_date": "2022-12-08",
+        "t1_close": 32.69,
+        "t1_pct": 0.25,
+        "year": 2022,
+        "month": 11,
+        "revenue": 999932000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 57.16,
+        "t1_date": "2023-12-08",
+        "t1_close": 56.9,
+        "t1_pct": -0.46,
+        "year": 2023,
+        "month": 11,
+        "revenue": 1077778000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 134.0,
+        "t1_date": "2024-12-09",
+        "t1_close": 139.99,
+        "t1_pct": 4.47,
+        "year": 2024,
+        "month": 11,
+        "revenue": 1776841000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 111.07,
+        "t1_date": "2025-12-08",
+        "t1_close": 111.55,
+        "t1_pct": 0.43,
+        "year": 2025,
+        "month": 11,
+        "revenue": 1810010000.0
+      }
+    ],
+    "avg_t1": 0.92,
+    "median_t1": 0.25,
+    "max_t1": 4.47,
+    "min_t1": -0.46,
+    "hit_rate": 60.0,
+    "count": 5,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:58:59.379211",
+    "stock_name": "零壹",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3443_11": {
+    "stock_id": "3443",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 540.01,
+        "t1_date": "2021-12-08",
+        "t1_close": 544.76,
+        "t1_pct": 0.88,
+        "year": 2021,
+        "month": 11,
+        "revenue": 1675424000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 714.26,
+        "t1_date": "2022-12-08",
+        "t1_close": 734.48,
+        "t1_pct": 2.83,
+        "year": 2022,
+        "month": 11,
+        "revenue": 2541800000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 2209.93,
+        "t1_date": "2025-12-08",
+        "t1_close": 2145.23,
+        "t1_pct": -2.93,
+        "year": 2025,
+        "month": 11,
+        "revenue": 3936093000.0
+      }
+    ],
+    "avg_t1": 0.26,
+    "median_t1": 0.88,
+    "max_t1": 2.83,
+    "min_t1": -2.93,
+    "hit_rate": 66.7,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:01.274166",
+    "stock_name": "創意",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "4927_11": {
+    "stock_id": "4927",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 85.74,
+        "t1_date": "2021-12-08",
+        "t1_close": 87.39,
+        "t1_pct": 1.92,
+        "year": 2021,
+        "month": 11,
+        "revenue": 1275329000.0
+      }
+    ],
+    "avg_t1": 1.92,
+    "median_t1": 1.92,
+    "max_t1": 1.92,
+    "min_t1": 1.92,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:02.181801",
+    "stock_name": "泰鼎-KY",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "2360_11": {
+    "stock_id": "2360",
+    "historical_highs": [
+      {
+        "t_date": "2022-12-07",
+        "t_close": 173.26,
+        "t1_date": "2022-12-08",
+        "t1_close": 174.18,
+        "t1_pct": 0.53,
+        "year": 2022,
+        "month": 11,
+        "revenue": 1874976000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 415.79,
+        "t1_date": "2024-12-09",
+        "t1_close": 401.29,
+        "t1_pct": -3.49,
+        "year": 2024,
+        "month": 11,
+        "revenue": 1948395000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 789.32,
+        "t1_date": "2025-12-08",
+        "t1_close": 798.25,
+        "t1_pct": 1.13,
+        "year": 2025,
+        "month": 11,
+        "revenue": 2557935000.0
+      }
+    ],
+    "avg_t1": -0.61,
+    "median_t1": 0.53,
+    "max_t1": 1.13,
+    "min_t1": -3.49,
+    "hit_rate": 66.7,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:03.985831",
+    "stock_name": "致茂",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6920_11": {
+    "stock_id": "6920",
+    "historical_highs": [
+      {
+        "t_date": "2023-12-07",
+        "t_close": 31.67,
+        "t1_date": "2023-12-08",
+        "t1_close": 32.29,
+        "t1_pct": 1.98,
+        "year": 2023,
+        "month": 11,
+        "revenue": 90529000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 16.82,
+        "t1_date": "2024-12-09",
+        "t1_close": 16.98,
+        "t1_pct": 0.96,
+        "year": 2024,
+        "month": 11,
+        "revenue": 121526000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 32.15,
+        "t1_date": "2025-12-08",
+        "t1_close": 32.15,
+        "t1_pct": 0.0,
+        "year": 2025,
+        "month": 11,
+        "revenue": 135580000.0
+      }
+    ],
+    "avg_t1": 0.98,
+    "median_t1": 0.96,
+    "max_t1": 1.98,
+    "min_t1": 0.0,
+    "hit_rate": 66.7,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:06.393410",
+    "stock_name": "恆勁科技",
+    "market": "emerging",
+    "current_filing_date": "2026-12-07"
+  },
+  "2345_11": {
+    "stock_id": "2345",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 269.52,
+        "t1_date": "2021-12-08",
+        "t1_close": 272.74,
+        "t1_pct": 1.19,
+        "year": 2021,
+        "month": 11,
+        "revenue": 5354563000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 234.11,
+        "t1_date": "2022-12-08",
+        "t1_close": 234.11,
+        "t1_pct": 0.0,
+        "year": 2022,
+        "month": 11,
+        "revenue": 6817141000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 507.04,
+        "t1_date": "2023-12-08",
+        "t1_close": 510.88,
+        "t1_pct": 0.76,
+        "year": 2023,
+        "month": 11,
+        "revenue": 6850257000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 690.49,
+        "t1_date": "2024-12-09",
+        "t1_close": 705.18,
+        "t1_pct": 2.13,
+        "year": 2024,
+        "month": 11,
+        "revenue": 12549045000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 982.26,
+        "t1_date": "2025-12-08",
+        "t1_close": 969.36,
+        "t1_pct": -1.31,
+        "year": 2025,
+        "month": 11,
+        "revenue": 22554331000.0
+      }
+    ],
+    "avg_t1": 0.55,
+    "median_t1": 0.76,
+    "max_t1": 2.13,
+    "min_t1": -1.31,
+    "hit_rate": 60.0,
+    "count": 5,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:09.792474",
+    "stock_name": "智邦",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "1723_11": {
+    "stock_id": "1723",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 95.34,
+        "t1_date": "2021-12-08",
+        "t1_close": 95.34,
+        "t1_pct": 0.0,
+        "year": 2021,
+        "month": 11,
+        "revenue": 711800000.0
+      }
+    ],
+    "avg_t1": 0.0,
+    "median_t1": 0.0,
+    "max_t1": 0.0,
+    "min_t1": 0.0,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:10.287647",
+    "stock_name": "中碳",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "2376_11": {
+    "stock_id": "2376",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 102.45,
+        "t1_date": "2021-12-08",
+        "t1_close": 110.18,
+        "t1_pct": 7.55,
+        "year": 2021,
+        "month": 11,
+        "revenue": 11835437000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 235.54,
+        "t1_date": "2023-12-08",
+        "t1_close": 234.63,
+        "t1_pct": -0.39,
+        "year": 2023,
+        "month": 11,
+        "revenue": 15915793000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 261.85,
+        "t1_date": "2024-12-09",
+        "t1_close": 258.13,
+        "t1_pct": -1.42,
+        "year": 2024,
+        "month": 11,
+        "revenue": 22242930000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 235.3,
+        "t1_date": "2025-12-08",
+        "t1_close": 237.23,
+        "t1_pct": 0.82,
+        "year": 2025,
+        "month": 11,
+        "revenue": 30729748000.0
+      }
+    ],
+    "avg_t1": 1.64,
+    "median_t1": 0.82,
+    "max_t1": 7.55,
+    "min_t1": -1.42,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:12.968497",
+    "stock_name": "技嘉",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3653_11": {
+    "stock_id": "3653",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 374.28,
+        "t1_date": "2021-12-08",
+        "t1_close": 364.9,
+        "t1_pct": -2.51,
+        "year": 2021,
+        "month": 11,
+        "revenue": 814408000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 372.41,
+        "t1_date": "2022-12-08",
+        "t1_close": 380.55,
+        "t1_pct": 2.19,
+        "year": 2022,
+        "month": 11,
+        "revenue": 1195584000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 1486.03,
+        "t1_date": "2024-12-09",
+        "t1_close": 1500.79,
+        "t1_pct": 0.99,
+        "year": 2024,
+        "month": 11,
+        "revenue": 1458497000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 3041.12,
+        "t1_date": "2025-12-08",
+        "t1_close": 3001.36,
+        "t1_pct": -1.31,
+        "year": 2025,
+        "month": 11,
+        "revenue": 1701437000.0
+      }
+    ],
+    "avg_t1": -0.16,
+    "median_t1": 0.99,
+    "max_t1": 2.19,
+    "min_t1": -2.51,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:15.622736",
+    "stock_name": "健策",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3022_11": {
+    "stock_id": "3022",
+    "historical_highs": [
+      {
+        "t_date": "2022-12-07",
+        "t_close": 63.05,
+        "t1_date": "2022-12-08",
+        "t1_close": 65.49,
+        "t1_pct": 3.87,
+        "year": 2022,
+        "month": 11,
+        "revenue": 807780000.0
+      }
+    ],
+    "avg_t1": 3.87,
+    "median_t1": 3.87,
+    "max_t1": 3.87,
+    "min_t1": 3.87,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:16.106988",
+    "stock_name": "威強電",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "8021_11": {
+    "stock_id": "8021",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 34.75,
+        "t1_date": "2021-12-08",
+        "t1_close": 34.83,
+        "t1_pct": 0.24,
+        "year": 2021,
+        "month": 11,
+        "revenue": 330016000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 134.46,
+        "t1_date": "2025-12-08",
+        "t1_close": 134.96,
+        "t1_pct": 0.37,
+        "year": 2025,
+        "month": 11,
+        "revenue": 437627000.0
+      }
+    ],
+    "avg_t1": 0.3,
+    "median_t1": 0.37,
+    "max_t1": 0.37,
+    "min_t1": 0.24,
+    "hit_rate": 100.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:17.619008",
+    "stock_name": "尖點",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "4931_11": {
+    "stock_id": "4931",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 18.75,
+        "t1_date": "2021-12-08",
+        "t1_close": 18.26,
+        "t1_pct": -2.63,
+        "year": 2021,
+        "month": 11,
+        "revenue": 190745000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 45.2,
+        "t1_date": "2022-12-08",
+        "t1_close": 45.83,
+        "t1_pct": 1.39,
+        "year": 2022,
+        "month": 11,
+        "revenue": 240229000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 165.23,
+        "t1_date": "2025-12-08",
+        "t1_close": 167.21,
+        "t1_pct": 1.2,
+        "year": 2025,
+        "month": 11,
+        "revenue": 279348000.0
+      }
+    ],
+    "avg_t1": -0.01,
+    "median_t1": 1.2,
+    "max_t1": 1.39,
+    "min_t1": -2.63,
+    "hit_rate": 66.7,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:19.942242",
+    "stock_name": "新盛力",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "2395_11": {
+    "stock_id": "2395",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 300.44,
+        "t1_date": "2021-12-08",
+        "t1_close": 310.49,
+        "t1_pct": 3.35,
+        "year": 2021,
+        "month": 11,
+        "revenue": 5171362000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 273.29,
+        "t1_date": "2022-12-08",
+        "t1_close": 271.64,
+        "t1_pct": -0.6,
+        "year": 2022,
+        "month": 11,
+        "revenue": 5816014000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 280.96,
+        "t1_date": "2025-12-08",
+        "t1_close": 279.98,
+        "t1_pct": -0.35,
+        "year": 2025,
+        "month": 11,
+        "revenue": 5919999000.0
+      }
+    ],
+    "avg_t1": 0.8,
+    "median_t1": -0.35,
+    "max_t1": 3.35,
+    "min_t1": -0.6,
+    "hit_rate": 33.3,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:22.122103",
+    "stock_name": "研華",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6617_11": {
+    "stock_id": "6617",
+    "historical_highs": [
+      {
+        "t_date": "2023-12-07",
+        "t_close": 202.5,
+        "t1_date": "2023-12-08",
+        "t1_close": 195.5,
+        "t1_pct": -3.46,
+        "year": 2023,
+        "month": 11,
+        "revenue": 2163000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 107.5,
+        "t1_date": "2024-12-09",
+        "t1_close": 103.5,
+        "t1_pct": -3.72,
+        "year": 2024,
+        "month": 11,
+        "revenue": 2961000.0
+      }
+    ],
+    "avg_t1": -3.59,
+    "median_t1": -3.46,
+    "max_t1": -3.46,
+    "min_t1": -3.72,
+    "hit_rate": 0.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:23.268194",
+    "stock_name": "共信-KY",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "6515_11": {
+    "stock_id": "6515",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 384.59,
+        "t1_date": "2021-12-08",
+        "t1_close": 376.41,
+        "t1_pct": -2.13,
+        "year": 2021,
+        "month": 11,
+        "revenue": 338367000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 441.12,
+        "t1_date": "2022-12-08",
+        "t1_close": 456.12,
+        "t1_pct": 3.4,
+        "year": 2022,
+        "month": 11,
+        "revenue": 665637000.0
+      }
+    ],
+    "avg_t1": 0.64,
+    "median_t1": 3.4,
+    "max_t1": 3.4,
+    "min_t1": -2.13,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:24.963043",
+    "stock_name": "穎崴",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6191_11": {
+    "stock_id": "6191",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 31.12,
+        "t1_date": "2021-12-08",
+        "t1_close": 33.41,
+        "t1_pct": 7.35,
+        "year": 2021,
+        "month": 11,
+        "revenue": 2373925000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 118.51,
+        "t1_date": "2025-12-08",
+        "t1_close": 118.99,
+        "t1_pct": 0.41,
+        "year": 2025,
+        "month": 11,
+        "revenue": 3045164000.0
+      }
+    ],
+    "avg_t1": 3.88,
+    "median_t1": 7.35,
+    "max_t1": 7.35,
+    "min_t1": 0.41,
+    "hit_rate": 100.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:26.108455",
+    "stock_name": "精成科",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "8047_11": {
+    "stock_id": "8047",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 14.58,
+        "t1_date": "2021-12-08",
+        "t1_close": 14.63,
+        "t1_pct": 0.4,
+        "year": 2021,
+        "month": 11,
+        "revenue": 70708000.0
+      }
+    ],
+    "avg_t1": 0.4,
+    "median_t1": 0.4,
+    "max_t1": 0.4,
+    "min_t1": 0.4,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:26.737699",
+    "stock_name": "星雲",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "6894_11": {
+    "stock_id": "6894",
+    "historical_highs": [
+      {
+        "t_date": "2023-12-07",
+        "t_close": 153.7,
+        "t1_date": "2023-12-08",
+        "t1_close": 150.06,
+        "t1_pct": -2.37,
+        "year": 2023,
+        "month": 11,
+        "revenue": 86979000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 177.9,
+        "t1_date": "2024-12-09",
+        "t1_close": 184.94,
+        "t1_pct": 3.96,
+        "year": 2024,
+        "month": 11,
+        "revenue": 108235000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 198.88,
+        "t1_date": "2025-12-08",
+        "t1_close": 202.79,
+        "t1_pct": 1.97,
+        "year": 2025,
+        "month": 11,
+        "revenue": 116078000.0
+      }
+    ],
+    "avg_t1": 1.19,
+    "median_t1": 1.97,
+    "max_t1": 3.96,
+    "min_t1": -2.37,
+    "hit_rate": 66.7,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:28.934491",
+    "stock_name": "衛司特",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "4576_11": {
+    "stock_id": "4576",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 102.18,
+        "t1_date": "2021-12-08",
+        "t1_close": 103.63,
+        "t1_pct": 1.42,
+        "year": 2021,
+        "month": 11,
+        "revenue": 311979000.0
+      }
+    ],
+    "avg_t1": 1.42,
+    "median_t1": 1.42,
+    "max_t1": 1.42,
+    "min_t1": 1.42,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:29.869575",
+    "stock_name": "大銀微系統",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "2328_11": {
+    "stock_id": "2328",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 33.26,
+        "t1_date": "2021-12-08",
+        "t1_close": 33.61,
+        "t1_pct": 1.04,
+        "year": 2021,
+        "month": 11,
+        "revenue": 2436099000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 34.19,
+        "t1_date": "2022-12-08",
+        "t1_close": 34.77,
+        "t1_pct": 1.69,
+        "year": 2022,
+        "month": 11,
+        "revenue": 2827859000.0
+      }
+    ],
+    "avg_t1": 1.36,
+    "median_t1": 1.69,
+    "max_t1": 1.69,
+    "min_t1": 1.04,
+    "hit_rate": 100.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:31.339999",
+    "stock_name": "廣宇",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3363_11": {
+    "stock_id": "3363",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 31.92,
+        "t1_date": "2021-12-08",
+        "t1_close": 31.25,
+        "t1_pct": -2.11,
+        "year": 2021,
+        "month": 11,
+        "revenue": 169535000.0
+      }
+    ],
+    "avg_t1": -2.11,
+    "median_t1": -2.11,
+    "max_t1": -2.11,
+    "min_t1": -2.11,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:31.855795",
+    "stock_name": "上詮",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "4916_11": {
+    "stock_id": "4916",
+    "historical_highs": [
+      {
+        "t_date": "2022-12-07",
+        "t_close": 25.84,
+        "t1_date": "2022-12-08",
+        "t1_close": 28.4,
+        "t1_pct": 9.91,
+        "year": 2022,
+        "month": 11,
+        "revenue": 309678000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 47.49,
+        "t1_date": "2025-12-08",
+        "t1_close": 49.33,
+        "t1_pct": 3.87,
+        "year": 2025,
+        "month": 11,
+        "revenue": 354142000.0
+      }
+    ],
+    "avg_t1": 6.89,
+    "median_t1": 9.91,
+    "max_t1": 9.91,
+    "min_t1": 3.87,
+    "hit_rate": 100.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:33.020586",
+    "stock_name": "事欣科",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3297_11": {
+    "stock_id": "3297",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 20.85,
+        "t1_date": "2021-12-08",
+        "t1_close": 21.7,
+        "t1_pct": 4.08,
+        "year": 2021,
+        "month": 11,
+        "revenue": 28180000.0
+      }
+    ],
+    "avg_t1": 4.08,
+    "median_t1": 4.08,
+    "max_t1": 4.08,
+    "min_t1": 4.08,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:33.703205",
+    "stock_name": "杭特",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "5291_11": {
+    "stock_id": "5291",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 31.3,
+        "t1_date": "2021-12-08",
+        "t1_close": 31.22,
+        "t1_pct": -0.27,
+        "year": 2021,
+        "month": 11,
+        "revenue": 127448000.0
+      }
+    ],
+    "avg_t1": -0.27,
+    "median_t1": -0.27,
+    "max_t1": -0.27,
+    "min_t1": -0.27,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:34.834953",
+    "stock_name": "邑昇",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "5388_11": {
+    "stock_id": "5388",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 56.96,
+        "t1_date": "2021-12-08",
+        "t1_close": 57.29,
+        "t1_pct": 0.59,
+        "year": 2021,
+        "month": 11,
+        "revenue": 4371663000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 69.1,
+        "t1_date": "2022-12-08",
+        "t1_close": 70.21,
+        "t1_pct": 1.62,
+        "year": 2022,
+        "month": 11,
+        "revenue": 5616663000.0
+      }
+    ],
+    "avg_t1": 1.1,
+    "median_t1": 1.62,
+    "max_t1": 1.62,
+    "min_t1": 0.59,
+    "hit_rate": 100.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:36.405506",
+    "stock_name": "中磊",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "5434_11": {
+    "stock_id": "5434",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 117.28,
+        "t1_date": "2021-12-08",
+        "t1_close": 119.29,
+        "t1_pct": 1.71,
+        "year": 2021,
+        "month": 11,
+        "revenue": 3764376000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 143.78,
+        "t1_date": "2022-12-08",
+        "t1_close": 143.35,
+        "t1_pct": -0.29,
+        "year": 2022,
+        "month": 11,
+        "revenue": 4408925000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 281.38,
+        "t1_date": "2024-12-09",
+        "t1_close": 283.24,
+        "t1_pct": 0.66,
+        "year": 2024,
+        "month": 11,
+        "revenue": 5218606000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 298.62,
+        "t1_date": "2025-12-08",
+        "t1_close": 298.13,
+        "t1_pct": -0.16,
+        "year": 2025,
+        "month": 11,
+        "revenue": 5740079000.0
+      }
+    ],
+    "avg_t1": 0.48,
+    "median_t1": 0.66,
+    "max_t1": 1.71,
+    "min_t1": -0.29,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:39.937746",
+    "stock_name": "崇越",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "2476_11": {
+    "stock_id": "2476",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 52.68,
+        "t1_date": "2021-12-08",
+        "t1_close": 54.18,
+        "t1_pct": 2.84,
+        "year": 2021,
+        "month": 11,
+        "revenue": 555136000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 41.4,
+        "t1_date": "2022-12-08",
+        "t1_close": 42.01,
+        "t1_pct": 1.46,
+        "year": 2022,
+        "month": 11,
+        "revenue": 583022000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 84.49,
+        "t1_date": "2025-12-08",
+        "t1_close": 85.27,
+        "t1_pct": 0.92,
+        "year": 2025,
+        "month": 11,
+        "revenue": 662270000.0
+      }
+    ],
+    "avg_t1": 1.74,
+    "median_t1": 1.46,
+    "max_t1": 2.84,
+    "min_t1": 0.92,
+    "hit_rate": 100.0,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:41.429584",
+    "stock_name": "鉅祥",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "2441_11": {
+    "stock_id": "2441",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 59.76,
+        "t1_date": "2021-12-08",
+        "t1_close": 60.15,
+        "t1_pct": 0.64,
+        "year": 2021,
+        "month": 11,
+        "revenue": 1711521000.0
+      }
+    ],
+    "avg_t1": 0.64,
+    "median_t1": 0.64,
+    "max_t1": 0.64,
+    "min_t1": 0.64,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:42.120207",
+    "stock_name": "超豐",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3675_11": {
+    "stock_id": "3675",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 225.81,
+        "t1_date": "2021-12-08",
+        "t1_close": 222.22,
+        "t1_pct": -1.59,
+        "year": 2021,
+        "month": 11,
+        "revenue": 182906000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 243.9,
+        "t1_date": "2024-12-09",
+        "t1_close": 235.33,
+        "t1_pct": -3.52,
+        "year": 2024,
+        "month": 11,
+        "revenue": 250424000.0
+      }
+    ],
+    "avg_t1": -2.56,
+    "median_t1": -1.59,
+    "max_t1": -1.59,
+    "min_t1": -3.52,
+    "hit_rate": 0.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:43.370047",
+    "stock_name": "德微",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "9958_11": {
+    "stock_id": "9958",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 98.93,
+        "t1_date": "2021-12-08",
+        "t1_close": 98.48,
+        "t1_pct": -0.45,
+        "year": 2021,
+        "month": 11,
+        "revenue": 1001073000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 168.89,
+        "t1_date": "2023-12-08",
+        "t1_close": 169.35,
+        "t1_pct": 0.27,
+        "year": 2023,
+        "month": 11,
+        "revenue": 1546059000.0
+      }
+    ],
+    "avg_t1": -0.09,
+    "median_t1": 0.27,
+    "max_t1": 0.27,
+    "min_t1": -0.45,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:45.195913",
+    "stock_name": "世紀鋼",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "8438_11": {
+    "stock_id": "8438",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 50.77,
+        "t1_date": "2021-12-08",
+        "t1_close": 50.86,
+        "t1_pct": 0.17,
+        "year": 2021,
+        "month": 11,
+        "revenue": 371416000.0
+      }
+    ],
+    "avg_t1": 0.17,
+    "median_t1": 0.17,
+    "max_t1": 0.17,
+    "min_t1": 0.17,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:45.802569",
+    "stock_name": "昶昕",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6197_11": {
+    "stock_id": "6197",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 30.24,
+        "t1_date": "2021-12-08",
+        "t1_close": 30.4,
+        "t1_pct": 0.53,
+        "year": 2021,
+        "month": 11,
+        "revenue": 386133000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 35.25,
+        "t1_date": "2022-12-08",
+        "t1_close": 35.64,
+        "t1_pct": 1.12,
+        "year": 2022,
+        "month": 11,
+        "revenue": 422314000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 84.09,
+        "t1_date": "2023-12-08",
+        "t1_close": 83.54,
+        "t1_pct": -0.65,
+        "year": 2023,
+        "month": 11,
+        "revenue": 532756000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 145.7,
+        "t1_date": "2024-12-09",
+        "t1_close": 142.89,
+        "t1_pct": -1.93,
+        "year": 2024,
+        "month": 11,
+        "revenue": 574983000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 135.74,
+        "t1_date": "2025-12-08",
+        "t1_close": 127.41,
+        "t1_pct": -6.14,
+        "year": 2025,
+        "month": 11,
+        "revenue": 576980000.0
+      }
+    ],
+    "avg_t1": -1.41,
+    "median_t1": -0.65,
+    "max_t1": 1.12,
+    "min_t1": -6.14,
+    "hit_rate": 40.0,
+    "count": 5,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:48.726286",
+    "stock_name": "佳必琪",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6418_11": {
+    "stock_id": "6418",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 23.28,
+        "t1_date": "2021-12-08",
+        "t1_close": 20.95,
+        "t1_pct": -10.0,
+        "year": 2021,
+        "month": 11,
+        "revenue": 83085000.0
+      }
+    ],
+    "avg_t1": -10.0,
+    "median_t1": -10.0,
+    "max_t1": -10.0,
+    "min_t1": -10.0,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:49.513358",
+    "stock_name": "詠昇",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "4771_11": {
+    "stock_id": "4771",
+    "historical_highs": [
+      {
+        "t_date": "2022-12-07",
+        "t_close": 126.8,
+        "t1_date": "2022-12-08",
+        "t1_close": 124.52,
+        "t1_pct": -1.8,
+        "year": 2022,
+        "month": 11,
+        "revenue": 178970000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 219.28,
+        "t1_date": "2023-12-08",
+        "t1_close": 219.74,
+        "t1_pct": 0.21,
+        "year": 2023,
+        "month": 11,
+        "revenue": 266337000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 175.48,
+        "t1_date": "2025-12-08",
+        "t1_close": 172.1,
+        "t1_pct": -1.92,
+        "year": 2025,
+        "month": 11,
+        "revenue": 308000000.0
+      }
+    ],
+    "avg_t1": -1.17,
+    "median_t1": -1.8,
+    "max_t1": 0.21,
+    "min_t1": -1.92,
+    "hit_rate": 33.3,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:51.358498",
+    "stock_name": "望隼",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6196_11": {
+    "stock_id": "6196",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 129.92,
+        "t1_date": "2021-12-08",
+        "t1_close": 132.46,
+        "t1_pct": 1.96,
+        "year": 2021,
+        "month": 11,
+        "revenue": 4219316000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 109.86,
+        "t1_date": "2022-12-08",
+        "t1_close": 109.42,
+        "t1_pct": -0.4,
+        "year": 2022,
+        "month": 11,
+        "revenue": 5054387000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 143.49,
+        "t1_date": "2024-12-09",
+        "t1_close": 143.49,
+        "t1_pct": 0.0,
+        "year": 2024,
+        "month": 11,
+        "revenue": 5158469000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 224.29,
+        "t1_date": "2025-12-08",
+        "t1_close": 228.25,
+        "t1_pct": 1.76,
+        "year": 2025,
+        "month": 11,
+        "revenue": 5453328000.0
+      }
+    ],
+    "avg_t1": 0.83,
+    "median_t1": 1.76,
+    "max_t1": 1.96,
+    "min_t1": -0.4,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:54.230219",
+    "stock_name": "帆宣",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3357_11": {
+    "stock_id": "3357",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 101.0,
+        "t1_date": "2021-12-08",
+        "t1_close": 103.36,
+        "t1_pct": 2.33,
+        "year": 2021,
+        "month": 11,
+        "revenue": 521806000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 148.94,
+        "t1_date": "2025-12-08",
+        "t1_close": 151.89,
+        "t1_pct": 1.98,
+        "year": 2025,
+        "month": 11,
+        "revenue": 601326000.0
+      }
+    ],
+    "avg_t1": 2.16,
+    "median_t1": 2.33,
+    "max_t1": 2.33,
+    "min_t1": 1.98,
+    "hit_rate": 100.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:55.501684",
+    "stock_name": "臺慶科",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "8440_11": {
+    "stock_id": "8440",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 13.64,
+        "t1_date": "2021-12-08",
+        "t1_close": 13.68,
+        "t1_pct": 0.26,
+        "year": 2021,
+        "month": 11,
+        "revenue": 79104000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 27.15,
+        "t1_date": "2023-12-08",
+        "t1_close": 27.04,
+        "t1_pct": -0.4,
+        "year": 2023,
+        "month": 11,
+        "revenue": 82579000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 34.42,
+        "t1_date": "2024-12-09",
+        "t1_close": 34.17,
+        "t1_pct": -0.74,
+        "year": 2024,
+        "month": 11,
+        "revenue": 85779000.0
+      }
+    ],
+    "avg_t1": -0.29,
+    "median_t1": -0.4,
+    "max_t1": 0.26,
+    "min_t1": -0.74,
+    "hit_rate": 33.3,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:57.668265",
+    "stock_name": "綠電",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "6175_11": {
+    "stock_id": "6175",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 38.47,
+        "t1_date": "2021-12-08",
+        "t1_close": 38.56,
+        "t1_pct": 0.21,
+        "year": 2021,
+        "month": 11,
+        "revenue": 379708000.0
+      }
+    ],
+    "avg_t1": 0.21,
+    "median_t1": 0.21,
+    "max_t1": 0.21,
+    "min_t1": 0.21,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:58.494416",
+    "stock_name": "立敦",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "3035_11": {
+    "stock_id": "3035",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 161.87,
+        "t1_date": "2021-12-08",
+        "t1_close": 177.88,
+        "t1_pct": 9.89,
+        "year": 2021,
+        "month": 11,
+        "revenue": 885197000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 159.04,
+        "t1_date": "2022-12-08",
+        "t1_close": 156.23,
+        "t1_pct": -1.76,
+        "year": 2022,
+        "month": 11,
+        "revenue": 1063164000.0
+      }
+    ],
+    "avg_t1": 4.07,
+    "median_t1": 9.89,
+    "max_t1": 9.89,
+    "min_t1": -1.76,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T08:59:59.684195",
+    "stock_name": "智原",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3017_11": {
+    "stock_id": "3017",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 80.2,
+        "t1_date": "2021-12-08",
+        "t1_close": 81.75,
+        "t1_pct": 1.94,
+        "year": 2021,
+        "month": 11,
+        "revenue": 4130517000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 106.92,
+        "t1_date": "2022-12-08",
+        "t1_close": 107.87,
+        "t1_pct": 0.89,
+        "year": 2022,
+        "month": 11,
+        "revenue": 5141934000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 293.66,
+        "t1_date": "2023-12-08",
+        "t1_close": 296.58,
+        "t1_pct": 1.0,
+        "year": 2023,
+        "month": 11,
+        "revenue": 5588259000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 700.67,
+        "t1_date": "2024-12-09",
+        "t1_close": 697.72,
+        "t1_pct": -0.42,
+        "year": 2024,
+        "month": 11,
+        "revenue": 7192067000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 1376.83,
+        "t1_date": "2025-12-08",
+        "t1_close": 1376.83,
+        "t1_pct": 0.0,
+        "year": 2025,
+        "month": 11,
+        "revenue": 17382240000.0
+      }
+    ],
+    "avg_t1": 0.68,
+    "median_t1": 0.89,
+    "max_t1": 1.94,
+    "min_t1": -0.42,
+    "hit_rate": 60.0,
+    "count": 5,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:02.966512",
+    "stock_name": "奇鋐",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "2472_11": {
+    "stock_id": "2472",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 54.05,
+        "t1_date": "2021-12-08",
+        "t1_close": 53.48,
+        "t1_pct": -1.05,
+        "year": 2021,
+        "month": 11,
+        "revenue": 872643000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 83.09,
+        "t1_date": "2024-12-09",
+        "t1_close": 83.0,
+        "t1_pct": -0.11,
+        "year": 2024,
+        "month": 11,
+        "revenue": 935038000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 101.95,
+        "t1_date": "2025-12-08",
+        "t1_close": 103.92,
+        "t1_pct": 1.93,
+        "year": 2025,
+        "month": 11,
+        "revenue": 1006922000.0
+      }
+    ],
+    "avg_t1": 0.26,
+    "median_t1": -0.11,
+    "max_t1": 1.93,
+    "min_t1": -1.05,
+    "hit_rate": 33.3,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:04.831686",
+    "stock_name": "立隆電",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6955_11": {
+    "stock_id": "6955",
+    "historical_highs": [
+      {
+        "t_date": "2024-12-06",
+        "t_close": 102.8,
+        "t1_date": "2024-12-09",
+        "t1_close": 98.97,
+        "t1_pct": -3.73,
+        "year": 2024,
+        "month": 11,
+        "revenue": 21388000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 122.55,
+        "t1_date": "2025-12-08",
+        "t1_close": 122.14,
+        "t1_pct": -0.33,
+        "year": 2025,
+        "month": 11,
+        "revenue": 26102000.0
+      }
+    ],
+    "avg_t1": -2.03,
+    "median_t1": -0.33,
+    "max_t1": -0.33,
+    "min_t1": -3.73,
+    "hit_rate": 0.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:06.326969",
+    "stock_name": "邦睿生技-創",
+    "market": "tib",
+    "current_filing_date": "2026-12-07"
+  },
+  "2449_11": {
+    "stock_id": "2449",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 35.36,
+        "t1_date": "2021-12-08",
+        "t1_close": 35.05,
+        "t1_pct": -0.88,
+        "year": 2021,
+        "month": 11,
+        "revenue": 3194064000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 210.15,
+        "t1_date": "2025-12-08",
+        "t1_close": 216.32,
+        "t1_pct": 2.93,
+        "year": 2025,
+        "month": 11,
+        "revenue": 3292565000.0
+      }
+    ],
+    "avg_t1": 1.03,
+    "median_t1": 2.93,
+    "max_t1": 2.93,
+    "min_t1": -0.88,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:07.540061",
+    "stock_name": "京元電子",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "1615_11": {
+    "stock_id": "1615",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 17.92,
+        "t1_date": "2021-12-08",
+        "t1_close": 17.89,
+        "t1_pct": -0.16,
+        "year": 2021,
+        "month": 11,
+        "revenue": 346880000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 18.39,
+        "t1_date": "2022-12-08",
+        "t1_close": 18.2,
+        "t1_pct": -1.05,
+        "year": 2022,
+        "month": 11,
+        "revenue": 403723000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 28.75,
+        "t1_date": "2023-12-08",
+        "t1_close": 29.04,
+        "t1_pct": 1.02,
+        "year": 2023,
+        "month": 11,
+        "revenue": 437319000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 46.21,
+        "t1_date": "2025-12-08",
+        "t1_close": 45.93,
+        "t1_pct": -0.61,
+        "year": 2025,
+        "month": 11,
+        "revenue": 517278000.0
+      }
+    ],
+    "avg_t1": -0.2,
+    "median_t1": -0.16,
+    "max_t1": 1.02,
+    "min_t1": -1.05,
+    "hit_rate": 25.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:10.418593",
+    "stock_name": "大山",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "5538_11": {
+    "stock_id": "5538",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 39.85,
+        "t1_date": "2021-12-08",
+        "t1_close": 41.17,
+        "t1_pct": 3.32,
+        "year": 2021,
+        "month": 11,
+        "revenue": 1301618000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 34.67,
+        "t1_date": "2022-12-08",
+        "t1_close": 34.79,
+        "t1_pct": 0.36,
+        "year": 2022,
+        "month": 11,
+        "revenue": 1359851000.0
+      }
+    ],
+    "avg_t1": 1.84,
+    "median_t1": 3.32,
+    "max_t1": 3.32,
+    "min_t1": 0.36,
+    "hit_rate": 100.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:11.699755",
+    "stock_name": "東明-KY",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6655_11": {
+    "stock_id": "6655",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 62.4,
+        "t1_date": "2021-12-08",
+        "t1_close": 62.1,
+        "t1_pct": -0.49,
+        "year": 2021,
+        "month": 11,
+        "revenue": 238524000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 102.44,
+        "t1_date": "2022-12-08",
+        "t1_close": 102.44,
+        "t1_pct": 0.0,
+        "year": 2022,
+        "month": 11,
+        "revenue": 252490000.0
+      }
+    ],
+    "avg_t1": -0.24,
+    "median_t1": 0.0,
+    "max_t1": 0.0,
+    "min_t1": -0.49,
+    "hit_rate": 0.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:13.267391",
+    "stock_name": "科定",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "2049_11": {
+    "stock_id": "2049",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 266.08,
+        "t1_date": "2021-12-08",
+        "t1_close": 269.3,
+        "t1_pct": 1.21,
+        "year": 2021,
+        "month": 11,
+        "revenue": 2262241000.0
+      }
+    ],
+    "avg_t1": 1.21,
+    "median_t1": 1.21,
+    "max_t1": 1.21,
+    "min_t1": 1.21,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:13.848089",
+    "stock_name": "上銀",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "2375_11": {
+    "stock_id": "2375",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 115.05,
+        "t1_date": "2021-12-08",
+        "t1_close": 114.51,
+        "t1_pct": -0.47,
+        "year": 2021,
+        "month": 11,
+        "revenue": 580193000.0
+      }
+    ],
+    "avg_t1": -0.47,
+    "median_t1": -0.47,
+    "max_t1": -0.47,
+    "min_t1": -0.47,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:14.375549",
+    "stock_name": "凱美",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "8028_11": {
+    "stock_id": "8028",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 42.3,
+        "t1_date": "2021-12-08",
+        "t1_close": 42.55,
+        "t1_pct": 0.6,
+        "year": 2021,
+        "month": 11,
+        "revenue": 253611000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 52.85,
+        "t1_date": "2022-12-08",
+        "t1_close": 53.85,
+        "t1_pct": 1.89,
+        "year": 2022,
+        "month": 11,
+        "revenue": 292680000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 130.83,
+        "t1_date": "2024-12-09",
+        "t1_close": 129.37,
+        "t1_pct": -1.12,
+        "year": 2024,
+        "month": 11,
+        "revenue": 351762000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 157.59,
+        "t1_date": "2025-12-08",
+        "t1_close": 161.06,
+        "t1_pct": 2.2,
+        "year": 2025,
+        "month": 11,
+        "revenue": 410544000.0
+      }
+    ],
+    "avg_t1": 0.89,
+    "median_t1": 1.89,
+    "max_t1": 2.2,
+    "min_t1": -1.12,
+    "hit_rate": 75.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:16.685531",
+    "stock_name": "昇陽半導體",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "2103_11": {
+    "stock_id": "2103",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 28.16,
+        "t1_date": "2021-12-08",
+        "t1_close": 28.32,
+        "t1_pct": 0.58,
+        "year": 2021,
+        "month": 11,
+        "revenue": 2966030000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 21.29,
+        "t1_date": "2024-12-09",
+        "t1_close": 21.05,
+        "t1_pct": -1.12,
+        "year": 2024,
+        "month": 11,
+        "revenue": 3076758000.0
+      }
+    ],
+    "avg_t1": -0.27,
+    "median_t1": 0.58,
+    "max_t1": 0.58,
+    "min_t1": -1.12,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:18.150324",
+    "stock_name": "台橡",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "1773_11": {
+    "stock_id": "1773",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 84.86,
+        "t1_date": "2021-12-08",
+        "t1_close": 86.95,
+        "t1_pct": 2.46,
+        "year": 2021,
+        "month": 11,
+        "revenue": 1069700000.0
+      }
+    ],
+    "avg_t1": 2.46,
+    "median_t1": 2.46,
+    "max_t1": 2.46,
+    "min_t1": 2.46,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:18.632253",
+    "stock_name": "勝一",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "2115_11": {
+    "stock_id": "2115",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 29.67,
+        "t1_date": "2021-12-08",
+        "t1_close": 30.22,
+        "t1_pct": 1.87,
+        "year": 2021,
+        "month": 11,
+        "revenue": 300360000.0
+      }
+    ],
+    "avg_t1": 1.87,
+    "median_t1": 1.87,
+    "max_t1": 1.87,
+    "min_t1": 1.87,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:19.325750",
+    "stock_name": "六暉-KY",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "7765_11": {
+    "stock_id": "7765",
+    "historical_highs": [
+      {
+        "t_date": "2025-12-05",
+        "t_close": 261.96,
+        "t1_date": "2025-12-08",
+        "t1_close": 260.52,
+        "t1_pct": -0.55,
+        "year": 2025,
+        "month": 11,
+        "revenue": 178747000.0
+      }
+    ],
+    "avg_t1": -0.55,
+    "median_t1": -0.55,
+    "max_t1": -0.55,
+    "min_t1": -0.55,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:20.029807",
+    "stock_name": "中華資安",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6263_11": {
+    "stock_id": "6263",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 53.58,
+        "t1_date": "2021-12-08",
+        "t1_close": 53.66,
+        "t1_pct": 0.15,
+        "year": 2021,
+        "month": 11,
+        "revenue": 134930000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 66.47,
+        "t1_date": "2022-12-08",
+        "t1_close": 66.64,
+        "t1_pct": 0.25,
+        "year": 2022,
+        "month": 11,
+        "revenue": 182008000.0
+      }
+    ],
+    "avg_t1": 0.2,
+    "median_t1": 0.25,
+    "max_t1": 0.25,
+    "min_t1": 0.15,
+    "hit_rate": 100.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:21.082200",
+    "stock_name": "普萊德",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "6239_11": {
+    "stock_id": "6239",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 74.82,
+        "t1_date": "2021-12-08",
+        "t1_close": 75.52,
+        "t1_pct": 0.93,
+        "year": 2021,
+        "month": 11,
+        "revenue": 7523849000.0
+      }
+    ],
+    "avg_t1": 0.93,
+    "median_t1": 0.93,
+    "max_t1": 0.93,
+    "min_t1": 0.93,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:21.635710",
+    "stock_name": "力成",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "5230_11": {
+    "stock_id": "5230",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 30.54,
+        "t1_date": "2021-12-08",
+        "t1_close": 30.85,
+        "t1_pct": 1.01,
+        "year": 2021,
+        "month": 11,
+        "revenue": 107208000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 20.18,
+        "t1_date": "2022-12-08",
+        "t1_close": 21.18,
+        "t1_pct": 4.95,
+        "year": 2022,
+        "month": 11,
+        "revenue": 112547000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 27.78,
+        "t1_date": "2023-12-08",
+        "t1_close": 27.54,
+        "t1_pct": -0.85,
+        "year": 2023,
+        "month": 11,
+        "revenue": 125028000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 28.98,
+        "t1_date": "2024-12-09",
+        "t1_close": 29.17,
+        "t1_pct": 0.66,
+        "year": 2024,
+        "month": 11,
+        "revenue": 137254000.0
+      }
+    ],
+    "avg_t1": 1.44,
+    "median_t1": 1.01,
+    "max_t1": 4.95,
+    "min_t1": -0.85,
+    "hit_rate": 75.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:24.440908",
+    "stock_name": "雷笛克光學",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "7728_11": {
+    "stock_id": "7728",
+    "historical_highs": [
+      {
+        "t_date": "2024-12-06",
+        "t_close": 302.79,
+        "t1_date": "2024-12-09",
+        "t1_close": 301.36,
+        "t1_pct": -0.47,
+        "year": 2024,
+        "month": 11,
+        "revenue": 34952000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 445.8,
+        "t1_date": "2025-12-08",
+        "t1_close": 451.21,
+        "t1_pct": 1.21,
+        "year": 2025,
+        "month": 11,
+        "revenue": 47690000.0
+      }
+    ],
+    "avg_t1": 0.37,
+    "median_t1": 1.21,
+    "max_t1": 1.21,
+    "min_t1": -0.47,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:25.696059",
+    "stock_name": "光焱科技",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "6127_11": {
+    "stock_id": "6127",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 27.71,
+        "t1_date": "2021-12-08",
+        "t1_close": 27.12,
+        "t1_pct": -2.14,
+        "year": 2021,
+        "month": 11,
+        "revenue": 83438000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 30.6,
+        "t1_date": "2024-12-09",
+        "t1_close": 29.35,
+        "t1_pct": -4.08,
+        "year": 2024,
+        "month": 11,
+        "revenue": 86030000.0
+      }
+    ],
+    "avg_t1": -3.11,
+    "median_t1": -2.14,
+    "max_t1": -2.14,
+    "min_t1": -4.08,
+    "hit_rate": 0.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:27.133647",
+    "stock_name": "九豪",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "6233_11": {
+    "stock_id": "6233",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 33.36,
+        "t1_date": "2021-12-08",
+        "t1_close": 33.36,
+        "t1_pct": 0.0,
+        "year": 2021,
+        "month": 11,
+        "revenue": 36360000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 20.87,
+        "t1_date": "2022-12-08",
+        "t1_close": 21.24,
+        "t1_pct": 1.79,
+        "year": 2022,
+        "month": 11,
+        "revenue": 37913000.0
+      }
+    ],
+    "avg_t1": 0.9,
+    "median_t1": 1.79,
+    "max_t1": 1.79,
+    "min_t1": 0.0,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:28.282777",
+    "stock_name": "旺玖",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "8016_11": {
+    "stock_id": "8016",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 196.09,
+        "t1_date": "2021-12-08",
+        "t1_close": 199.29,
+        "t1_pct": 1.63,
+        "year": 2021,
+        "month": 11,
+        "revenue": 2008761000.0
+      }
+    ],
+    "avg_t1": 1.63,
+    "median_t1": 1.63,
+    "max_t1": 1.63,
+    "min_t1": 1.63,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:28.751568",
+    "stock_name": "矽創",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6561_11": {
+    "stock_id": "6561",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 213.02,
+        "t1_date": "2021-12-08",
+        "t1_close": 211.86,
+        "t1_pct": -0.55,
+        "year": 2021,
+        "month": 11,
+        "revenue": 237400000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 226.21,
+        "t1_date": "2022-12-08",
+        "t1_close": 226.61,
+        "t1_pct": 0.18,
+        "year": 2022,
+        "month": 11,
+        "revenue": 265874000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 301.59,
+        "t1_date": "2023-12-08",
+        "t1_close": 302.5,
+        "t1_pct": 0.3,
+        "year": 2023,
+        "month": 11,
+        "revenue": 275683000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 469.34,
+        "t1_date": "2024-12-09",
+        "t1_close": 467.48,
+        "t1_pct": -0.4,
+        "year": 2024,
+        "month": 11,
+        "revenue": 320052000.0
+      }
+    ],
+    "avg_t1": -0.12,
+    "median_t1": 0.18,
+    "max_t1": 0.3,
+    "min_t1": -0.55,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:31.428104",
+    "stock_name": "是方",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "5547_11": {
+    "stock_id": "5547",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 14.91,
+        "t1_date": "2021-12-08",
+        "t1_close": 14.2,
+        "t1_pct": -4.76,
+        "year": 2021,
+        "month": 11,
+        "revenue": 173909000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 11.74,
+        "t1_date": "2023-12-08",
+        "t1_close": 11.5,
+        "t1_pct": -2.06,
+        "year": 2023,
+        "month": 11,
+        "revenue": 216721000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 21.3,
+        "t1_date": "2025-12-08",
+        "t1_close": 21.04,
+        "t1_pct": -1.21,
+        "year": 2025,
+        "month": 11,
+        "revenue": 291501000.0
+      }
+    ],
+    "avg_t1": -2.68,
+    "median_t1": -2.06,
+    "max_t1": -1.21,
+    "min_t1": -4.76,
+    "hit_rate": 0.0,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:33.402067",
+    "stock_name": "久舜",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "6257_11": {
+    "stock_id": "6257",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 46.28,
+        "t1_date": "2021-12-08",
+        "t1_close": 46.2,
+        "t1_pct": -0.17,
+        "year": 2021,
+        "month": 11,
+        "revenue": 1326575000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 41.26,
+        "t1_date": "2022-12-08",
+        "t1_close": 41.31,
+        "t1_pct": 0.1,
+        "year": 2022,
+        "month": 11,
+        "revenue": 1391426000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 65.89,
+        "t1_date": "2024-12-09",
+        "t1_close": 65.7,
+        "t1_pct": -0.28,
+        "year": 2024,
+        "month": 11,
+        "revenue": 1627323000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 89.78,
+        "t1_date": "2025-12-08",
+        "t1_close": 98.44,
+        "t1_pct": 9.65,
+        "year": 2025,
+        "month": 11,
+        "revenue": 1741965000.0
+      }
+    ],
+    "avg_t1": 2.33,
+    "median_t1": 0.1,
+    "max_t1": 9.65,
+    "min_t1": -0.28,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:36.033173",
+    "stock_name": "矽格",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6414_11": {
+    "stock_id": "6414",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 195.54,
+        "t1_date": "2021-12-08",
+        "t1_close": 196.78,
+        "t1_pct": 0.63,
+        "year": 2021,
+        "month": 11,
+        "revenue": 10053061000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 181.13,
+        "t1_date": "2022-12-08",
+        "t1_close": 176.87,
+        "t1_pct": -2.35,
+        "year": 2022,
+        "month": 11,
+        "revenue": 11111671000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 245.47,
+        "t1_date": "2023-12-08",
+        "t1_close": 243.68,
+        "t1_pct": -0.73,
+        "year": 2023,
+        "month": 11,
+        "revenue": 11159473000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 285.44,
+        "t1_date": "2024-12-09",
+        "t1_close": 282.2,
+        "t1_pct": -1.13,
+        "year": 2024,
+        "month": 11,
+        "revenue": 13220744000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 280.0,
+        "t1_date": "2025-12-08",
+        "t1_close": 280.49,
+        "t1_pct": 0.17,
+        "year": 2025,
+        "month": 11,
+        "revenue": 13222426000.0
+      }
+    ],
+    "avg_t1": -0.68,
+    "median_t1": -0.73,
+    "max_t1": 0.63,
+    "min_t1": -2.35,
+    "hit_rate": 40.0,
+    "count": 5,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:39.828394",
+    "stock_name": "樺漢",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "1476_11": {
+    "stock_id": "1476",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 515.7,
+        "t1_date": "2021-12-08",
+        "t1_close": 521.57,
+        "t1_pct": 1.14,
+        "year": 2021,
+        "month": 11,
+        "revenue": 3129326000.0
+      }
+    ],
+    "avg_t1": 1.14,
+    "median_t1": 1.14,
+    "max_t1": 1.14,
+    "min_t1": 1.14,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:41.232914",
+    "stock_name": "儒鴻",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "8102_11": {
+    "stock_id": "8102",
+    "historical_highs": [
+      {
+        "t_date": "2024-12-06",
+        "t_close": 72.06,
+        "t1_date": "2024-12-09",
+        "t1_close": 71.32,
+        "t1_pct": -1.03,
+        "year": 2024,
+        "month": 11,
+        "revenue": 40971000.0
+      }
+    ],
+    "avg_t1": -1.03,
+    "median_t1": -1.03,
+    "max_t1": -1.03,
+    "min_t1": -1.03,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:41.779348",
+    "stock_name": "傑霖科技",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "3617_11": {
+    "stock_id": "3617",
+    "historical_highs": [
+      {
+        "t_date": "2022-12-07",
+        "t_close": 87.22,
+        "t1_date": "2022-12-08",
+        "t1_close": 87.63,
+        "t1_pct": 0.47,
+        "year": 2022,
+        "month": 11,
+        "revenue": 878747000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 324.19,
+        "t1_date": "2024-12-09",
+        "t1_close": 317.43,
+        "t1_pct": -2.09,
+        "year": 2024,
+        "month": 11,
+        "revenue": 1006049000.0
+      }
+    ],
+    "avg_t1": -0.81,
+    "median_t1": 0.47,
+    "max_t1": 0.47,
+    "min_t1": -2.09,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:43.165544",
+    "stock_name": "碩天",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "1727_11": {
+    "stock_id": "1727",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 48.27,
+        "t1_date": "2021-12-08",
+        "t1_close": 48.18,
+        "t1_pct": -0.2,
+        "year": 2021,
+        "month": 11,
+        "revenue": 189000000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 26.76,
+        "t1_date": "2022-12-08",
+        "t1_close": 27.19,
+        "t1_pct": 1.61,
+        "year": 2022,
+        "month": 11,
+        "revenue": 204490000.0
+      }
+    ],
+    "avg_t1": 0.71,
+    "median_t1": 1.61,
+    "max_t1": 1.61,
+    "min_t1": -0.2,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:44.413412",
+    "stock_name": "中華化",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6291_11": {
+    "stock_id": "6291",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 56.08,
+        "t1_date": "2021-12-08",
+        "t1_close": 54.32,
+        "t1_pct": -3.15,
+        "year": 2021,
+        "month": 11,
+        "revenue": 92204000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 88.13,
+        "t1_date": "2022-12-08",
+        "t1_close": 88.57,
+        "t1_pct": 0.5,
+        "year": 2022,
+        "month": 11,
+        "revenue": 114761000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 211.64,
+        "t1_date": "2023-12-08",
+        "t1_close": 210.32,
+        "t1_pct": -0.62,
+        "year": 2023,
+        "month": 11,
+        "revenue": 202573000.0
+      }
+    ],
+    "avg_t1": -1.09,
+    "median_t1": -0.62,
+    "max_t1": 0.5,
+    "min_t1": -3.15,
+    "hit_rate": 33.3,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:46.282565",
+    "stock_name": "沛亨",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "6599_11": {
+    "stock_id": "6599",
+    "historical_highs": [
+      {
+        "t_date": "2024-12-06",
+        "t_close": 36.26,
+        "t1_date": "2024-12-09",
+        "t1_close": 36.26,
+        "t1_pct": 0.0,
+        "year": 2024,
+        "month": 11,
+        "revenue": 116423000.0
+      }
+    ],
+    "avg_t1": 0.0,
+    "median_t1": 0.0,
+    "max_t1": 0.0,
+    "min_t1": 0.0,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:46.829775",
+    "stock_name": "普達系統",
+    "market": "emerging",
+    "current_filing_date": "2026-12-07"
+  },
+  "4953_11": {
+    "stock_id": "4953",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 66.78,
+        "t1_date": "2021-12-08",
+        "t1_close": 69.46,
+        "t1_pct": 4.01,
+        "year": 2021,
+        "month": 11,
+        "revenue": 592821000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 75.31,
+        "t1_date": "2022-12-08",
+        "t1_close": 76.74,
+        "t1_pct": 1.89,
+        "year": 2022,
+        "month": 11,
+        "revenue": 711426000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 122.9,
+        "t1_date": "2023-12-08",
+        "t1_close": 126.45,
+        "t1_pct": 2.89,
+        "year": 2023,
+        "month": 11,
+        "revenue": 821906000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 125.28,
+        "t1_date": "2024-12-09",
+        "t1_close": 128.5,
+        "t1_pct": 2.57,
+        "year": 2024,
+        "month": 11,
+        "revenue": 911895000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 126.09,
+        "t1_date": "2025-12-08",
+        "t1_close": 125.61,
+        "t1_pct": -0.38,
+        "year": 2025,
+        "month": 11,
+        "revenue": 1076451000.0
+      }
+    ],
+    "avg_t1": 2.2,
+    "median_t1": 2.57,
+    "max_t1": 4.01,
+    "min_t1": -0.38,
+    "hit_rate": 80.0,
+    "count": 5,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:49.968721",
+    "stock_name": "緯致",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "8131_11": {
+    "stock_id": "8131",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 30.71,
+        "t1_date": "2021-12-08",
+        "t1_close": 30.75,
+        "t1_pct": 0.13,
+        "year": 2021,
+        "month": 11,
+        "revenue": 823288000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 44.65,
+        "t1_date": "2025-12-08",
+        "t1_close": 48.1,
+        "t1_pct": 7.73,
+        "year": 2025,
+        "month": 11,
+        "revenue": 1003388000.0
+      }
+    ],
+    "avg_t1": 3.93,
+    "median_t1": 7.73,
+    "max_t1": 7.73,
+    "min_t1": 0.13,
+    "hit_rate": 100.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:51.293362",
+    "stock_name": "福懋科",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6435_11": {
+    "stock_id": "6435",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 111.4,
+        "t1_date": "2021-12-08",
+        "t1_close": 110.65,
+        "t1_pct": -0.67,
+        "year": 2021,
+        "month": 11,
+        "revenue": 282618000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 108.16,
+        "t1_date": "2025-12-08",
+        "t1_close": 118.88,
+        "t1_pct": 9.91,
+        "year": 2025,
+        "month": 11,
+        "revenue": 288005000.0
+      }
+    ],
+    "avg_t1": 4.62,
+    "median_t1": 9.91,
+    "max_t1": 9.91,
+    "min_t1": -0.67,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:52.601225",
+    "stock_name": "大中",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "6805_11": {
+    "stock_id": "6805",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 260.99,
+        "t1_date": "2021-12-08",
+        "t1_close": 269.87,
+        "t1_pct": 3.41,
+        "year": 2021,
+        "month": 11,
+        "revenue": 411144000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 363.89,
+        "t1_date": "2023-12-08",
+        "t1_close": 373.18,
+        "t1_pct": 2.55,
+        "year": 2023,
+        "month": 11,
+        "revenue": 592200000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 1029.84,
+        "t1_date": "2024-12-09",
+        "t1_close": 1005.2,
+        "t1_pct": -2.39,
+        "year": 2024,
+        "month": 11,
+        "revenue": 1007312000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 1539.24,
+        "t1_date": "2025-12-08",
+        "t1_close": 1559.1,
+        "t1_pct": 1.29,
+        "year": 2025,
+        "month": 11,
+        "revenue": 1483495000.0
+      }
+    ],
+    "avg_t1": 1.21,
+    "median_t1": 2.55,
+    "max_t1": 3.41,
+    "min_t1": -2.39,
+    "hit_rate": 75.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:55.172922",
+    "stock_name": "富世達",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3416_11": {
+    "stock_id": "3416",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 60.41,
+        "t1_date": "2021-12-08",
+        "t1_close": 60.02,
+        "t1_pct": -0.64,
+        "year": 2021,
+        "month": 11,
+        "revenue": 200008000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 67.5,
+        "t1_date": "2022-12-08",
+        "t1_close": 67.82,
+        "t1_pct": 0.49,
+        "year": 2022,
+        "month": 11,
+        "revenue": 254822000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 139.22,
+        "t1_date": "2024-12-09",
+        "t1_close": 141.0,
+        "t1_pct": 1.27,
+        "year": 2024,
+        "month": 11,
+        "revenue": 261726000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 135.28,
+        "t1_date": "2025-12-08",
+        "t1_close": 135.28,
+        "t1_pct": 0.0,
+        "year": 2025,
+        "month": 11,
+        "revenue": 362105000.0
+      }
+    ],
+    "avg_t1": 0.28,
+    "median_t1": 0.49,
+    "max_t1": 1.27,
+    "min_t1": -0.64,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:57.626163",
+    "stock_name": "融程電",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "4971_11": {
+    "stock_id": "4971",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 69.71,
+        "t1_date": "2021-12-08",
+        "t1_close": 69.62,
+        "t1_pct": -0.14,
+        "year": 2021,
+        "month": 11,
+        "revenue": 74341000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 94.8,
+        "t1_date": "2024-12-09",
+        "t1_close": 92.6,
+        "t1_pct": -2.32,
+        "year": 2024,
+        "month": 11,
+        "revenue": 81338000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 229.52,
+        "t1_date": "2025-12-08",
+        "t1_close": 223.03,
+        "t1_pct": -2.83,
+        "year": 2025,
+        "month": 11,
+        "revenue": 106656000.0
+      }
+    ],
+    "avg_t1": -1.76,
+    "median_t1": -2.32,
+    "max_t1": -0.14,
+    "min_t1": -2.83,
+    "hit_rate": 0.0,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:00:59.003339",
+    "stock_name": "IET-KY",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "3010_11": {
+    "stock_id": "3010",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 68.1,
+        "t1_date": "2021-12-08",
+        "t1_close": 68.4,
+        "t1_pct": 0.44,
+        "year": 2021,
+        "month": 11,
+        "revenue": 6516097000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 113.97,
+        "t1_date": "2024-12-09",
+        "t1_close": 114.88,
+        "t1_pct": 0.8,
+        "year": 2024,
+        "month": 11,
+        "revenue": 7204728000.0
+      }
+    ],
+    "avg_t1": 0.62,
+    "median_t1": 0.8,
+    "max_t1": 0.8,
+    "min_t1": 0.44,
+    "hit_rate": 100.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:00.998729",
+    "stock_name": "華立",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "9911_11": {
+    "stock_id": "9911",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 51.71,
+        "t1_date": "2021-12-08",
+        "t1_close": 51.79,
+        "t1_pct": 0.15,
+        "year": 2021,
+        "month": 11,
+        "revenue": 762257000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 58.52,
+        "t1_date": "2023-12-08",
+        "t1_close": 59.72,
+        "t1_pct": 2.04,
+        "year": 2023,
+        "month": 11,
+        "revenue": 763735000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 77.25,
+        "t1_date": "2024-12-09",
+        "t1_close": 76.27,
+        "t1_pct": -1.27,
+        "year": 2024,
+        "month": 11,
+        "revenue": 764210000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 79.42,
+        "t1_date": "2025-12-08",
+        "t1_close": 79.13,
+        "t1_pct": -0.36,
+        "year": 2025,
+        "month": 11,
+        "revenue": 794750000.0
+      }
+    ],
+    "avg_t1": 0.14,
+    "median_t1": 0.15,
+    "max_t1": 2.04,
+    "min_t1": -1.27,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:03.940959",
+    "stock_name": "櫻花",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "5211_11": {
+    "stock_id": "5211",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 18.42,
+        "t1_date": "2021-12-08",
+        "t1_close": 18.42,
+        "t1_pct": 0.0,
+        "year": 2021,
+        "month": 11,
+        "revenue": 11478000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 18.56,
+        "t1_date": "2022-12-08",
+        "t1_close": 18.66,
+        "t1_pct": 0.52,
+        "year": 2022,
+        "month": 11,
+        "revenue": 13054000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 22.7,
+        "t1_date": "2023-12-08",
+        "t1_close": 22.9,
+        "t1_pct": 0.88,
+        "year": 2023,
+        "month": 11,
+        "revenue": 13978000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 27.1,
+        "t1_date": "2025-12-08",
+        "t1_close": 27.45,
+        "t1_pct": 1.29,
+        "year": 2025,
+        "month": 11,
+        "revenue": 20351000.0
+      }
+    ],
+    "avg_t1": 0.67,
+    "median_t1": 0.88,
+    "max_t1": 1.29,
+    "min_t1": 0.0,
+    "hit_rate": 75.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:06.791827",
+    "stock_name": "蒙恬",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "3529_11": {
+    "stock_id": "3529",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 1879.63,
+        "t1_date": "2021-12-08",
+        "t1_close": 1908.33,
+        "t1_pct": 1.53,
+        "year": 2021,
+        "month": 11,
+        "revenue": 184210000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 1374.9,
+        "t1_date": "2022-12-08",
+        "t1_close": 1399.11,
+        "t1_pct": 1.76,
+        "year": 2022,
+        "month": 11,
+        "revenue": 269670000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 2356.52,
+        "t1_date": "2023-12-08",
+        "t1_close": 2405.41,
+        "t1_pct": 2.07,
+        "year": 2023,
+        "month": 11,
+        "revenue": 282825000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 3076.69,
+        "t1_date": "2024-12-09",
+        "t1_close": 3116.07,
+        "t1_pct": 1.28,
+        "year": 2024,
+        "month": 11,
+        "revenue": 322319000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 1982.1,
+        "t1_date": "2025-12-08",
+        "t1_close": 1967.2,
+        "t1_pct": -0.75,
+        "year": 2025,
+        "month": 11,
+        "revenue": 345683000.0
+      }
+    ],
+    "avg_t1": 1.18,
+    "median_t1": 1.53,
+    "max_t1": 2.07,
+    "min_t1": -0.75,
+    "hit_rate": 80.0,
+    "count": 5,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:10.148010",
+    "stock_name": "力旺",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "6996_11": {
+    "stock_id": "6996",
+    "historical_highs": [
+      {
+        "t_date": "2024-12-06",
+        "t_close": 233.41,
+        "t1_date": "2024-12-09",
+        "t1_close": 236.05,
+        "t1_pct": 1.13,
+        "year": 2024,
+        "month": 11,
+        "revenue": 258000000.0
+      }
+    ],
+    "avg_t1": 1.13,
+    "median_t1": 1.13,
+    "max_t1": 1.13,
+    "min_t1": 1.13,
+    "hit_rate": 100.0,
+    "count": 1,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:10.854858",
+    "stock_name": "力領科技",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "8442_11": {
+    "stock_id": "8442",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 33.09,
+        "t1_date": "2021-12-08",
+        "t1_close": 34.69,
+        "t1_pct": 4.86,
+        "year": 2021,
+        "month": 11,
+        "revenue": 560352000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 59.88,
+        "t1_date": "2022-12-08",
+        "t1_close": 60.5,
+        "t1_pct": 1.04,
+        "year": 2022,
+        "month": 11,
+        "revenue": 712442000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 90.65,
+        "t1_date": "2024-12-09",
+        "t1_close": 90.22,
+        "t1_pct": -0.48,
+        "year": 2024,
+        "month": 11,
+        "revenue": 729550000.0
+      }
+    ],
+    "avg_t1": 1.81,
+    "median_t1": 1.04,
+    "max_t1": 4.86,
+    "min_t1": -0.48,
+    "hit_rate": 66.7,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:12.725300",
+    "stock_name": "威宏-KY",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3265_11": {
+    "stock_id": "3265",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 25.81,
+        "t1_date": "2021-12-08",
+        "t1_close": 26.01,
+        "t1_pct": 0.78,
+        "year": 2021,
+        "month": 11,
+        "revenue": 281761000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 41.18,
+        "t1_date": "2022-12-08",
+        "t1_close": 41.73,
+        "t1_pct": 1.33,
+        "year": 2022,
+        "month": 11,
+        "revenue": 289752000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 82.53,
+        "t1_date": "2023-12-08",
+        "t1_close": 84.51,
+        "t1_pct": 2.4,
+        "year": 2023,
+        "month": 11,
+        "revenue": 302941000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 108.75,
+        "t1_date": "2024-12-09",
+        "t1_close": 107.35,
+        "t1_pct": -1.29,
+        "year": 2024,
+        "month": 11,
+        "revenue": 380919000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 92.25,
+        "t1_date": "2025-12-08",
+        "t1_close": 96.94,
+        "t1_pct": 5.09,
+        "year": 2025,
+        "month": 11,
+        "revenue": 407352000.0
+      }
+    ],
+    "avg_t1": 1.66,
+    "median_t1": 1.33,
+    "max_t1": 5.09,
+    "min_t1": -1.29,
+    "hit_rate": 80.0,
+    "count": 5,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:16.018671",
+    "stock_name": "台星科",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "1587_11": {
+    "stock_id": "1587",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 21.7,
+        "t1_date": "2021-12-08",
+        "t1_close": 21.66,
+        "t1_pct": -0.2,
+        "year": 2021,
+        "month": 11,
+        "revenue": 201570000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 43.8,
+        "t1_date": "2025-12-08",
+        "t1_close": 45.4,
+        "t1_pct": 3.65,
+        "year": 2025,
+        "month": 11,
+        "revenue": 247412000.0
+      }
+    ],
+    "avg_t1": 1.72,
+    "median_t1": 3.65,
+    "max_t1": 3.65,
+    "min_t1": -0.2,
+    "hit_rate": 50.0,
+    "count": 2,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:17.299431",
+    "stock_name": "吉茂",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "1720_11": {
+    "stock_id": "1720",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 29.32,
+        "t1_date": "2021-12-08",
+        "t1_close": 29.72,
+        "t1_pct": 1.37,
+        "year": 2021,
+        "month": 11,
+        "revenue": 393206000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 37.81,
+        "t1_date": "2022-12-08",
+        "t1_close": 38.16,
+        "t1_pct": 0.92,
+        "year": 2022,
+        "month": 11,
+        "revenue": 537613000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 53.7,
+        "t1_date": "2023-12-08",
+        "t1_close": 53.54,
+        "t1_pct": -0.3,
+        "year": 2023,
+        "month": 11,
+        "revenue": 581862000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 53.55,
+        "t1_date": "2024-12-09",
+        "t1_close": 53.55,
+        "t1_pct": 0.0,
+        "year": 2024,
+        "month": 11,
+        "revenue": 595137000.0
+      }
+    ],
+    "avg_t1": 0.5,
+    "median_t1": 0.92,
+    "max_t1": 1.37,
+    "min_t1": -0.3,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:20.127217",
+    "stock_name": "生達",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "5251_11": {
+    "stock_id": "5251",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 14.1,
+        "t1_date": "2021-12-08",
+        "t1_close": 14.1,
+        "t1_pct": 0.0,
+        "year": 2021,
+        "month": 11,
+        "revenue": 12247000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 27.55,
+        "t1_date": "2022-12-08",
+        "t1_close": 28.1,
+        "t1_pct": 2.0,
+        "year": 2022,
+        "month": 11,
+        "revenue": 14197000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 19.1,
+        "t1_date": "2023-12-08",
+        "t1_close": 19.15,
+        "t1_pct": 0.26,
+        "year": 2023,
+        "month": 11,
+        "revenue": 17564000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 25.8,
+        "t1_date": "2024-12-09",
+        "t1_close": 25.55,
+        "t1_pct": -0.97,
+        "year": 2024,
+        "month": 11,
+        "revenue": 20600000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 36.55,
+        "t1_date": "2025-12-08",
+        "t1_close": 36.7,
+        "t1_pct": 0.41,
+        "year": 2025,
+        "month": 11,
+        "revenue": 26799000.0
+      }
+    ],
+    "avg_t1": 0.34,
+    "median_t1": 0.26,
+    "max_t1": 2.0,
+    "min_t1": -0.97,
+    "hit_rate": 60.0,
+    "count": 5,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:22.995035",
+    "stock_name": "天鉞電",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "2731_11": {
+    "stock_id": "2731",
+    "historical_highs": [
+      {
+        "t_date": "2022-12-07",
+        "t_close": 81.79,
+        "t1_date": "2022-12-08",
+        "t1_close": 83.28,
+        "t1_pct": 1.81,
+        "year": 2022,
+        "month": 11,
+        "revenue": 495615000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 124.54,
+        "t1_date": "2023-12-08",
+        "t1_close": 122.86,
+        "t1_pct": -1.35,
+        "year": 2023,
+        "month": 11,
+        "revenue": 1958281000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 109.39,
+        "t1_date": "2024-12-09",
+        "t1_close": 108.07,
+        "t1_pct": -1.21,
+        "year": 2024,
+        "month": 11,
+        "revenue": 2313033000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 152.26,
+        "t1_date": "2025-12-08",
+        "t1_close": 152.72,
+        "t1_pct": 0.3,
+        "year": 2025,
+        "month": 11,
+        "revenue": 2478688000.0
+      }
+    ],
+    "avg_t1": -0.11,
+    "median_t1": 0.3,
+    "max_t1": 1.81,
+    "min_t1": -1.35,
+    "hit_rate": 50.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:25.873689",
+    "stock_name": "雄獅",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "3287_11": {
+    "stock_id": "3287",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 16.87,
+        "t1_date": "2021-12-08",
+        "t1_close": 16.78,
+        "t1_pct": -0.53,
+        "year": 2021,
+        "month": 11,
+        "revenue": 56266000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 25.44,
+        "t1_date": "2023-12-08",
+        "t1_close": 27.51,
+        "t1_pct": 8.16,
+        "year": 2023,
+        "month": 11,
+        "revenue": 76503000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 29.09,
+        "t1_date": "2025-12-08",
+        "t1_close": 29.37,
+        "t1_pct": 0.99,
+        "year": 2025,
+        "month": 11,
+        "revenue": 86204000.0
+      }
+    ],
+    "avg_t1": 2.87,
+    "median_t1": 0.99,
+    "max_t1": 8.16,
+    "min_t1": -0.53,
+    "hit_rate": 66.7,
+    "count": 3,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:28.434486",
+    "stock_name": "廣寰科",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
+  },
+  "2538_11": {
+    "stock_id": "2538",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 10.94,
+        "t1_date": "2021-12-08",
+        "t1_close": 10.94,
+        "t1_pct": 0.0,
+        "year": 2021,
+        "month": 11,
+        "revenue": 20846000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 9.97,
+        "t1_date": "2022-12-08",
+        "t1_close": 9.97,
+        "t1_pct": 0.0,
+        "year": 2022,
+        "month": 11,
+        "revenue": 22209000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 14.64,
+        "t1_date": "2024-12-09",
+        "t1_close": 14.46,
+        "t1_pct": -1.23,
+        "year": 2024,
+        "month": 11,
+        "revenue": 22465000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 10.83,
+        "t1_date": "2025-12-08",
+        "t1_close": 10.69,
+        "t1_pct": -1.32,
+        "year": 2025,
+        "month": 11,
+        "revenue": 30287000.0
+      }
+    ],
+    "avg_t1": -0.64,
+    "median_t1": 0.0,
+    "max_t1": 0.0,
+    "min_t1": -1.32,
+    "hit_rate": 0.0,
+    "count": 4,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:31.181453",
+    "stock_name": "基泰",
+    "market": "sii",
+    "current_filing_date": "2026-12-07"
+  },
+  "6208_11": {
+    "stock_id": "6208",
+    "historical_highs": [
+      {
+        "t_date": "2021-12-07",
+        "t_close": 53.71,
+        "t1_date": "2021-12-08",
+        "t1_close": 53.3,
+        "t1_pct": -0.78,
+        "year": 2021,
+        "month": 11,
+        "revenue": 247777000.0
+      },
+      {
+        "t_date": "2022-12-07",
+        "t_close": 53.97,
+        "t1_date": "2022-12-08",
+        "t1_close": 53.75,
+        "t1_pct": -0.4,
+        "year": 2022,
+        "month": 11,
+        "revenue": 306238000.0
+      },
+      {
+        "t_date": "2023-12-07",
+        "t_close": 54.8,
+        "t1_date": "2023-12-08",
+        "t1_close": 54.92,
+        "t1_pct": 0.21,
+        "year": 2023,
+        "month": 11,
+        "revenue": 335724000.0
+      },
+      {
+        "t_date": "2024-12-06",
+        "t_close": 51.47,
+        "t1_date": "2024-12-09",
+        "t1_close": 52.22,
+        "t1_pct": 1.46,
+        "year": 2024,
+        "month": 11,
+        "revenue": 361292000.0
+      },
+      {
+        "t_date": "2025-12-05",
+        "t_close": 40.56,
+        "t1_date": "2025-12-08",
+        "t1_close": 44.58,
+        "t1_pct": 9.92,
+        "year": 2025,
+        "month": 11,
+        "revenue": 379958000.0
+      }
+    ],
+    "avg_t1": 2.08,
+    "median_t1": 0.21,
+    "max_t1": 9.92,
+    "min_t1": -0.78,
+    "hit_rate": 60.0,
+    "count": 5,
+    "typical_filing_day": 7,
+    "cached_at": "2026-12-07T09:01:34.497620",
+    "stock_name": "日揚",
+    "market": "otc",
+    "current_filing_date": "2026-12-07"
   }
 }
