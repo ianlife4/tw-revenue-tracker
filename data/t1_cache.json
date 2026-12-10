@@ -344261,5 +344261,51 @@
     "stock_name": "LINEPAY",
     "market": "sii",
     "current_filing_date": "2026-12-10"
+  },
+  "2758_11": {
+    "stock_id": "2758",
+    "historical_highs": [
+      {
+        "t_date": "2022-12-09",
+        "t_close": 104.14,
+        "t1_date": "2022-12-12",
+        "t1_close": 105.02,
+        "t1_pct": 0.85,
+        "year": 2022,
+        "month": 11,
+        "revenue": 194422000.0
+      },
+      {
+        "t_date": "2023-12-08",
+        "t_close": 139.68,
+        "t1_date": "2023-12-11",
+        "t1_close": 139.68,
+        "t1_pct": 0.0,
+        "year": 2023,
+        "month": 11,
+        "revenue": 204044000.0
+      },
+      {
+        "t_date": "2025-12-10",
+        "t_close": 89.58,
+        "t1_date": "2025-12-11",
+        "t1_close": 89.58,
+        "t1_pct": 0.0,
+        "year": 2025,
+        "month": 11,
+        "revenue": 245390000.0
+      }
+    ],
+    "avg_t1": 0.28,
+    "median_t1": 0.0,
+    "max_t1": 0.85,
+    "min_t1": 0.0,
+    "hit_rate": 33.3,
+    "count": 3,
+    "typical_filing_day": 10,
+    "cached_at": "2026-12-10T14:54:23.229295",
+    "stock_name": "路易莎咖啡",
+    "market": "emerging",
+    "current_filing_date": "2026-12-10"
   }
 }
