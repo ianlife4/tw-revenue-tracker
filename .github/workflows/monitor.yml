@@ -23,9 +23,11 @@ permissions:
   pages: write
   id-token: write
 
+# 2026-12-11 改成排隊：aurora-cron worker 會在台北 :50 準時 dispatch（GitHub schedule 常被略過），
+# 跟這裡的 schedule（實際觸發時間是亂的）可能撞在一起；cancel-in-progress: true 會把每日 backfill 那班取消
 concurrency:
   group: "monitor"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   monitor:
