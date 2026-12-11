@@ -109,8 +109,20 @@ jobs:
         with:
           path: 'output'
 
+      # 約三次有一次 "No artifacts named github-pages were found"（artifact 其實有上傳，GitHub 端查詢延遲；
+      # 11/25~12/10 失敗的 9 次全在這一步）→ 第一次失敗就等 60 秒再部署一次
       - name: Deploy to GitHub Pages
+        id: deploy1
         if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before deploy retry
+        if: steps.commit.outputs.changed == 'true' && steps.deploy1.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (retry)
+        if: steps.commit.outputs.changed == 'true' && steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # === 監督檢查 (每次跑完都做，異常發 TG 告警) ===
