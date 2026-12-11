@@ -315504,16 +315504,26 @@
         "year": 2025,
         "month": 11,
         "revenue": 533598000.0
+      },
+      {
+        "t_date": "2026-12-04",
+        "t_close": 94.1,
+        "t1_date": "2026-12-07",
+        "t1_close": 98.1,
+        "t1_pct": 4.25,
+        "year": 2026,
+        "month": 11,
+        "revenue": 539403000.0
       }
     ],
-    "avg_t1": 2.19,
+    "avg_t1": 2.6,
     "median_t1": 2.78,
-    "max_t1": 3.24,
+    "max_t1": 4.25,
     "min_t1": 0.0,
-    "hit_rate": 75.0,
-    "count": 4,
+    "hit_rate": 80.0,
+    "count": 5,
     "typical_filing_day": 5,
-    "cached_at": "2026-12-04T21:02:27.955434",
+    "cached_at": "2026-12-11T23:52:58.249998",
     "stock_name": "軒郁",
     "market": "otc",
     "current_filing_date": "2026-12-05"
@@ -346368,6 +346378,58 @@
     "cached_at": "2026-12-11T10:08:52.792111",
     "stock_name": "水星生醫*",
     "market": "emerging",
+    "current_filing_date": "2026-12-10"
+  },
+  "7702_11": {
+    "stock_id": "7702",
+    "historical_highs": [
+      {
+        "t_date": "2026-12-10",
+        "t_close": 19.75,
+        "t1_date": "2026-12-11",
+        "t1_close": 19.75,
+        "t1_pct": 0.0,
+        "year": 2026,
+        "month": 11,
+        "revenue": 125329000.0
+      }
+    ],
+    "avg_t1": 0.0,
+    "median_t1": 0.0,
+    "max_t1": 0.0,
+    "min_t1": 0.0,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 10,
+    "cached_at": "2026-12-11T23:52:33.569789",
+    "stock_name": "前端風電",
+    "market": "emerging",
+    "current_filing_date": "2026-12-10"
+  },
+  "7842_11": {
+    "stock_id": "7842",
+    "historical_highs": [
+      {
+        "t_date": "2026-12-10",
+        "t_close": 82.2,
+        "t1_date": "2026-12-11",
+        "t1_close": 82.2,
+        "t1_pct": 0.0,
+        "year": 2026,
+        "month": 11,
+        "revenue": 309368000.0
+      }
+    ],
+    "avg_t1": 0.0,
+    "median_t1": 0.0,
+    "max_t1": 0.0,
+    "min_t1": 0.0,
+    "hit_rate": 0.0,
+    "count": 1,
+    "typical_filing_day": 10,
+    "cached_at": "2026-12-11T23:52:38.167677",
+    "stock_name": "天能綠電",
+    "market": "otc",
     "current_filing_date": "2026-12-10"
   }
 }
