@@ -25,6 +25,7 @@
 """
 import os
 import sys
+import html
 import json
 import logging
 from datetime import datetime, timezone, timedelta
@@ -340,6 +341,40 @@ def format_report(issues: list[Issue]) -> str:
     return "\n".join(lines)
 
 
+# 去重狀態 (2026-12-12 TG 通知整理): 原本每次 CI 跑完只要有 error 就推一則, 同一個壞掉的狀況
+# 申報期一天會被推 10 次。改成「新壞掉推一次、恢復推一次」; 狀態檔在 data/ (gitignore),
+# 靠 monitor.yml 的 actions/cache restore/save 跨次保留。cache 不見 = 當成第一次, 最多多推一則。
+ALERT_STATE = Path(os.environ.get("SUPERVISOR_STATE", str(DATA_DIR / "supervisor_alert_state.json")))
+
+
+def _load_alert_state() -> dict:
+    try:
+        return json.loads(ALERT_STATE.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _save_alert_state(st: dict) -> None:
+    try:
+        ALERT_STATE.parent.mkdir(parents=True, exist_ok=True)
+        ALERT_STATE.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:
+        logger.warning(f"去重狀態寫不進去: {e}")
+
+
+def decide_alert(bad_keys: list, prev: dict):
+    """回 ('alert'|'recover'|None, 新狀態)。只有出現「上次沒有的問題」才推告警, 全好了推一次恢復。"""
+    prev_keys = set(prev.get("keys") or [])
+    now = datetime.now(TW_TZ).isoformat(timespec="minutes")
+    if bad_keys:
+        new = sorted(set(bad_keys) - prev_keys)
+        st = {"keys": sorted(set(bad_keys)), "since": prev.get("since") or now}
+        return ("alert" if new else None), st
+    if prev_keys:
+        return "recover", {}
+    return None, {}
+
+
 def send_telegram(message: str) -> bool:
     """發送 TG 通知"""
     import requests
@@ -383,12 +418,28 @@ def main():
         report = format_report(issues)
         print(report)
 
-    # TG 通知 (只在有問題時)
-    if use_tg and (errors or (strict and warns)):
-        report = format_report(issues)
-        tg_msg = f"<b>🚨 營收追蹤器告警</b>\n\n<pre>{report}</pre>"
-        send_telegram(tg_msg)
-        logger.info("已發送 TG 告警")
+    # TG 通知: 新壞掉推一次、恢復推一次 (同一個問題持續中不重複推)
+    if use_tg:
+        bad = [i.key for i in errors] + ([i.key for i in warns] if strict else [])
+        prev = _load_alert_state()
+        kind, st = decide_alert(bad, prev)
+        sent = True
+        if kind == "alert":
+            report = html.escape(format_report(issues), quote=False)
+            tg_msg = (f"<b>🚨 營收追蹤器告警</b>\n\n<pre>{report}</pre>\n"
+                      f"<i>同一個問題持續中不會再推，修好會推一則恢復。</i>")
+            sent = send_telegram(tg_msg)
+            logger.info("已發送 TG 告警" if sent else "TG 告警送出失敗 (下次再試)")
+        elif kind == "recover":
+            tg_msg = (f"<b>✅ 營收追蹤器恢復正常</b>\n"
+                      f"從 {html.escape(str(prev.get('since', '?'))[:16].replace('T', ' '))} 開始的問題已解除"
+                      f"（{html.escape('、'.join(prev.get('keys') or []))}）")
+            sent = send_telegram(tg_msg)
+            logger.info("已發送 TG 恢復" if sent else "TG 恢復送出失敗 (下次再試)")
+        elif bad:
+            logger.info(f"問題持續中 (自 {prev.get('since')})，不重複推 TG")
+        if sent:
+            _save_alert_state(st)
 
     # Exit code
     if errors:

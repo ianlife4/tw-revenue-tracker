@@ -126,9 +126,26 @@ jobs:
         uses: actions/deploy-pages@v4
 
       # === 監督檢查 (每次跑完都做，異常發 TG 告警) ===
+      # 2026-12-12: 告警去重 —— 新壞掉推一次、恢復推一次；上一輪推過什麼存在 data/supervisor_alert_state.json，
+      #   用 cache 跨次保留（save 要 always：supervisor 有 error 時 exit 2，預設 cache 不會存）
+      - name: Restore supervisor alert state
+        if: always()
+        uses: actions/cache/restore@v4
+        with:
+          path: data/supervisor_alert_state.json
+          key: supervisor-alert-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: supervisor-alert-
+
       - name: Health supervisor
         if: always()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python supervisor.py --tg
+
+      - name: Save supervisor alert state
+        if: always() && hashFiles('data/supervisor_alert_state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/supervisor_alert_state.json
+          key: supervisor-alert-${{ github.run_id }}-${{ github.run_attempt }}
