@@ -315672,16 +315672,26 @@
         "year": 2024,
         "month": 11,
         "revenue": 510066000.0
+      },
+      {
+        "t_date": "2026-12-04",
+        "t_close": 28.0,
+        "t1_date": "2026-12-07",
+        "t1_close": 27.7,
+        "t1_pct": -1.07,
+        "year": 2026,
+        "month": 11,
+        "revenue": 1376014000.0
       }
     ],
     "avg_t1": -1.08,
-    "median_t1": -1.08,
-    "max_t1": -1.08,
+    "median_t1": -1.07,
+    "max_t1": -1.07,
     "min_t1": -1.08,
     "hit_rate": 0.0,
-    "count": 1,
+    "count": 2,
     "typical_filing_day": 5,
-    "cached_at": "2026-12-05T08:28:35.814073",
+    "cached_at": "2026-12-12T09:52:18.589878",
     "stock_name": "鴻華先進-創",
     "market": "tib",
     "current_filing_date": "2026-12-05"
@@ -315698,16 +315708,26 @@
         "year": 2025,
         "month": 11,
         "revenue": 844275843000.0
+      },
+      {
+        "t_date": "2026-12-04",
+        "t_close": 223.0,
+        "t1_date": "2026-12-07",
+        "t1_close": 214.0,
+        "t1_pct": -4.04,
+        "year": 2026,
+        "month": 11,
+        "revenue": 1260797140000.0
       }
     ],
-    "avg_t1": 0.43,
+    "avg_t1": -1.8,
     "median_t1": 0.43,
     "max_t1": 0.43,
-    "min_t1": 0.43,
-    "hit_rate": 100.0,
-    "count": 1,
+    "min_t1": -4.04,
+    "hit_rate": 50.0,
+    "count": 2,
     "typical_filing_day": 5,
-    "cached_at": "2026-12-05T08:28:38.673721",
+    "cached_at": "2026-12-12T09:52:29.260849",
     "stock_name": "鴻海",
     "market": "sii",
     "current_filing_date": "2026-12-05"
