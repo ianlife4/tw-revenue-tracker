@@ -315580,16 +315580,26 @@
         "year": 2025,
         "month": 11,
         "revenue": 1553400000.0
+      },
+      {
+        "t_date": "2026-12-04",
+        "t_close": 1250.0,
+        "t1_date": "2026-12-07",
+        "t1_close": 1240.0,
+        "t1_pct": -0.8,
+        "year": 2026,
+        "month": 11,
+        "revenue": 3137321000.0
       }
     ],
-    "avg_t1": 0.37,
+    "avg_t1": 0.17,
     "median_t1": -0.58,
     "max_t1": 9.86,
     "min_t1": -7.23,
-    "hit_rate": 40.0,
-    "count": 5,
+    "hit_rate": 33.3,
+    "count": 6,
     "typical_filing_day": 5,
-    "cached_at": "2026-12-05T03:42:42.012637",
+    "cached_at": "2026-12-12T03:52:32.135022",
     "stock_name": "藥華藥",
     "market": "sii",
     "current_filing_date": "2026-12-05"
@@ -315626,16 +315636,26 @@
         "year": 2025,
         "month": 11,
         "revenue": 285198000.0
+      },
+      {
+        "t_date": "2026-12-04",
+        "t_close": 1620.0,
+        "t1_date": "2026-12-07",
+        "t1_close": 1470.0,
+        "t1_pct": -9.26,
+        "year": 2026,
+        "month": 11,
+        "revenue": 347436000.0
       }
     ],
-    "avg_t1": 2.94,
+    "avg_t1": -0.11,
     "median_t1": 1.85,
     "max_t1": 9.83,
-    "min_t1": -2.85,
-    "hit_rate": 66.7,
-    "count": 3,
+    "min_t1": -9.26,
+    "hit_rate": 50.0,
+    "count": 4,
     "typical_filing_day": 5,
-    "cached_at": "2026-12-05T03:42:45.712854",
+    "cached_at": "2026-12-12T03:52:44.488387",
     "stock_name": "昇達科",
     "market": "otc",
     "current_filing_date": "2026-12-05"
