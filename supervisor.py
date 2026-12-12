@@ -24,6 +24,7 @@
   TELEGRAM_CHAT_ID    -- 收件 chat id
 """
 import os
+import re
 import sys
 import html
 import json
@@ -52,6 +53,15 @@ ROOT = Path(__file__).parent
 DATA_DIR = ROOT / "data"
 OUTPUT_DIR = ROOT / "output"
 TW_TZ = timezone(timedelta(hours=8))
+MARKET_NAME = {"sii": "上市", "otc": "上櫃", "emerging": "興櫃", "pub": "公開發行", "tib": "創新板"}
+
+
+def _m2(m) -> str:
+    """月份補兩位；state 缺欄位 (None) 時原本的 f"{m:02d}" 會讓整支 supervisor 例外"""
+    try:
+        return f"{int(m):02d}"
+    except (TypeError, ValueError):
+        return str(m)
 
 
 class Issue:
@@ -73,7 +83,7 @@ def check_csv_freshness() -> list[Issue]:
     issues = []
     csv_path = DATA_DIR / "all_revenue_mops.csv"
     if not csv_path.exists():
-        return [Issue("error", "csv_missing", "all_revenue_mops.csv 不存在")]
+        return [Issue("error", "csv_missing", "營收資料檔不存在（data/all_revenue_mops.csv）")]
 
     now = datetime.now(TW_TZ)
     mtime = datetime.fromtimestamp(csv_path.stat().st_mtime, TW_TZ)
@@ -82,13 +92,13 @@ def check_csv_freshness() -> list[Issue]:
     if hours_since > 26:
         issues.append(Issue(
             "error", "csv_stale",
-            f"CSV 檔案已 {hours_since:.1f} 小時未更新 (期望 < 26h)",
+            f"營收資料已 {hours_since:.1f} 小時沒更新（應在 26 小時內）",
             {"hours": hours_since, "mtime": mtime.isoformat()},
         ))
     elif hours_since > 13:
         issues.append(Issue(
             "warn", "csv_warming",
-            f"CSV 檔案 {hours_since:.1f} 小時未更新",
+            f"營收資料 {hours_since:.1f} 小時沒更新",
             {"hours": hours_since},
         ))
     else:
@@ -102,7 +112,7 @@ def check_period_alignment() -> list[Issue]:
     issues = []
     state_path = DATA_DIR / "monitor_state.json"
     if not state_path.exists():
-        return [Issue("error", "state_missing", "monitor_state.json 不存在")]
+        return [Issue("error", "state_missing", "監控狀態檔不存在（data/monitor_state.json）")]
 
     with open(state_path, encoding="utf-8") as f:
         state = json.load(f)
@@ -118,7 +128,7 @@ def check_period_alignment() -> list[Issue]:
     if state_y != expected_y or state_m != expected_m:
         issues.append(Issue(
             "error", "period_mismatch",
-            f"period 不對齊：state={state_y}/{state_m:02d}, "
+            f"申報期別沒換月：停在 {state_y}/{_m2(state_m)}，"
             f"應為 {expected_y}/{expected_m:02d}",
             {"state": f"{state_y}/{state_m}", "expected": f"{expected_y}/{expected_m}"},
         ))
@@ -131,7 +141,7 @@ def check_period_alignment() -> list[Issue]:
     if total < 100 and now.day > 10:
         issues.append(Issue(
             "warn", "low_filings",
-            f"當期申報數 {total} 偏低 (今天 {now.day} 日)",
+            f"本期申報只有 {total} 家（今天 {now.day} 日）",
             {"total_filed": total},
         ))
     else:
@@ -174,19 +184,19 @@ def check_data_completeness() -> list[Issue]:
         if cnt < 1500 and deadline_passed:
             issues.append(Issue(
                 "error", f"incomplete_{y}_{m:02d}",
-                f"{y}/{m:02d} 只有 {cnt} 筆 (期望 >1500), 申報期已過",
+                f"{y}/{m:02d} 營收只有 {cnt} 筆（應超過 1500 筆），申報期已過",
                 {"count": cnt, "markets": markets},
             ))
         elif cnt < 1500:
             issues.append(Issue(
                 "warn", f"early_{y}_{m:02d}",
-                f"{y}/{m:02d} 目前 {cnt} 筆 (申報期未截止)",
+                f"{y}/{m:02d} 營收目前 {cnt} 筆（申報期還沒截止）",
                 {"count": cnt},
             ))
         elif missing_markets:
             issues.append(Issue(
                 "warn", f"missing_market_{y}_{m:02d}",
-                f"{y}/{m:02d} 缺少市場: {missing_markets}",
+                f"{y}/{m:02d} 營收缺少市場：{'、'.join(MARKET_NAME.get(k, k) for k in missing_markets)}",
                 {"markets": markets},
             ))
         else:
@@ -210,7 +220,7 @@ def check_html_freshness() -> list[Issue]:
         level = "warn" if now.day <= 3 else "error"
         issues.append(Issue(
             level, "html_missing",
-            f"{expected_file.name} 不存在" + ("（換月初期，尚無申報）" if level == "warn" else ""),
+            f"本期報表頁 {expected_file.name} 不存在" + ("（換月初期，尚無申報）" if level == "warn" else ""),
         ))
         return issues
 
@@ -220,7 +230,7 @@ def check_html_freshness() -> list[Issue]:
     if hours_since > 26:
         issues.append(Issue(
             "warn", "html_stale",
-            f"{expected_file.name} 已 {hours_since:.1f}h 未更新",
+            f"本期報表頁 {expected_file.name} 已 {hours_since:.1f} 小時沒更新",
             {"hours": hours_since},
         ))
     else:
@@ -234,7 +244,7 @@ def check_html_freshness() -> list[Issue]:
         if hours_since > 26:
             issues.append(Issue(
                 "warn", "index_stale",
-                f"index.html 已 {hours_since:.1f}h 未更新",
+                f"網站首頁 index.html 已 {hours_since:.1f} 小時沒更新",
                 {"hours": hours_since},
             ))
 
@@ -252,11 +262,11 @@ def check_ci_history() -> list[Issue]:
             cwd=ROOT, capture_output=True, text=True, timeout=15,
         )
         if result.returncode != 0:
-            return [Issue("warn", "ci_check_failed", "無法執行 gh CLI")]
+            return [Issue("warn", "ci_check_failed", "查不到 GitHub Actions 紀錄（gh 指令執行失敗）")]
 
         runs = json.loads(result.stdout) if result.stdout else []
         if not runs:
-            return [Issue("warn", "no_ci_runs", "近期無 CI 執行紀錄")]
+            return [Issue("warn", "no_ci_runs", "近期沒有 GitHub Actions 執行紀錄")]
 
         # 最近 1 次
         latest = runs[0]
@@ -272,12 +282,12 @@ def check_ci_history() -> list[Issue]:
         if latest_status == "failure":
             issues.append(Issue(
                 "error", "ci_failed",
-                f"最近 CI 執行失敗 ({hours_since:.1f}h 前)",
+                f"最近一次 GitHub Actions 執行失敗（{hours_since:.1f} 小時前）",
             ))
         elif hours_since > 26:
             issues.append(Issue(
                 "warn", "ci_no_recent_run",
-                f"CI 已 {hours_since:.1f}h 未執行",
+                f"GitHub Actions 已 {hours_since:.1f} 小時沒執行",
             ))
         else:
             issues.append(Issue("ok", "ci_running", f"CI 正常 (最近 {hours_since:.1f}h 前 {latest_status})"))
@@ -287,11 +297,11 @@ def check_ci_history() -> list[Issue]:
         if last_3.count("failure") >= 2:
             issues.append(Issue(
                 "error", "ci_consecutive_failures",
-                f"近 3 次 CI 有 {last_3.count('failure')} 次失敗",
+                f"最近 3 次 GitHub Actions 有 {last_3.count('failure')} 次失敗",
                 {"recent": last_3},
             ))
     except Exception as e:
-        issues.append(Issue("warn", "ci_check_error", f"CI 檢查錯誤: {e}"))
+        issues.append(Issue("warn", "ci_check_error", f"GitHub Actions 紀錄檢查出錯：{e}"))
 
     return issues
 
@@ -375,6 +385,77 @@ def decide_alert(bad_keys: list, prev: dict):
     return None, {}
 
 
+# ---- TG 訊息（2026-12-12 TG 排版統一：[警報]/[恢復] 開頭、要做什麼、一項一行、燈號；只改文字，何時推不變）----
+KEY_LABEL = {
+    "csv_missing": "營收資料檔不存在", "csv_stale": "營收資料太久沒更新", "csv_warming": "營收資料偏久沒更新",
+    "state_missing": "監控狀態檔不存在", "period_mismatch": "申報期別沒換月", "low_filings": "本期申報數偏低",
+    "html_missing": "本期報表頁不存在", "html_stale": "本期報表頁太久沒更新", "index_stale": "網站首頁太久沒更新",
+    "ci_check_failed": "查不到 GitHub Actions 紀錄", "no_ci_runs": "近期沒有 GitHub Actions 執行",
+    "ci_failed": "GitHub Actions 最近一次失敗", "ci_no_recent_run": "GitHub Actions 太久沒執行",
+    "ci_consecutive_failures": "GitHub Actions 連續失敗", "ci_check_error": "GitHub Actions 紀錄檢查出錯",
+}
+
+
+def _key_label(k: str) -> str:
+    """狀態檔只存 key → 恢復訊息用的白話名稱（不讓英文 key 出現在 TG）"""
+    if k in KEY_LABEL:
+        return KEY_LABEL[k]
+    m = re.match(r"^(incomplete|early|missing_market)_(\d{4})_(\d{2})$", str(k))
+    if m:
+        what = {"incomplete": "筆數不足", "early": "筆數未齊", "missing_market": "缺少市場"}[m.group(1)]
+        return f"{m.group(2)}/{m.group(3)} 營收{what}"
+    return str(k)
+
+
+def _run_link() -> str:
+    """在 GitHub Actions 裡給這一次執行的連結；本機跑就給 workflow 頁"""
+    s, r, i = (os.environ.get(k) for k in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID"))
+    if s and r and i:
+        return f"{s}/{r}/actions/runs/{i}"
+    return "https://github.com/ianlife4/tw-revenue-tracker/actions/workflows/monitor.yml"
+
+
+def _tw_time(iso) -> str:
+    """'2026-12-12T08:23+08:00' → '12/12 08:23'"""
+    try:
+        d = datetime.fromisoformat(str(iso))
+        return f"{d.month}/{d.day} {d:%H:%M}"
+    except Exception:
+        return str(iso or "?")[:16].replace("T", " ")
+
+
+def format_tg_alert(issues: list, bad_keys: list, prev_keys=()) -> str:
+    esc = lambda s: html.escape(str(s), quote=False)
+    errors = [i for i in issues if i.level == "error"]
+    warns = [i for i in issues if i.level == "warn"]
+    oks = [i for i in issues if i.level == "ok"]
+    prev, bad = set(prev_keys or []), set(bad_keys or [])
+    trig = [i for i in errors + warns if i.key in bad and i.key not in prev]   # 這次推播是因為它
+    lead = (trig or errors or warns or [None])[0]
+    head = lead.msg if lead else "健康檢查異常"
+    n_bad = len([i for i in errors + warns if i.key in bad])
+    if n_bad > 1:
+        head += f"，另 {n_bad - 1} 項異常"
+    new_mark = lambda i: "（新）" if prev and i.key in bad and i.key not in prev else ""
+    lines = [f"[警報] 營收追蹤：{esc(head)}", "",
+             "要做什麼：打開下面連結看這次 Revenue Monitor 的執行紀錄，找出哪一步失敗"]
+    lines += [f"🔴 {esc(i.msg)}{new_mark(i)}" for i in errors]
+    lines += [f"🟡 {esc(i.msg)}{new_mark(i)}" for i in warns]
+    if oks:
+        lines.append(f"其他 {len(oks)} 項正常")
+    lines.append(esc(_run_link()))
+    lines.append("同一個問題持續中不會再推，修好會推一則恢復。")
+    return "\n".join(lines)
+
+
+def format_tg_recover(prev: dict) -> str:
+    esc = lambda s: html.escape(str(s), quote=False)
+    keys = prev.get("keys") or []
+    return "\n".join([f"[恢復] 營收追蹤：全部檢查恢復正常", "",
+                      f"問題從 {esc(_tw_time(prev.get('since')))} 開始，已解除："]
+                     + [f"• {esc(_key_label(k))}" for k in keys])
+
+
 def send_telegram(message: str) -> bool:
     """發送 TG 通知"""
     import requests
@@ -425,15 +506,11 @@ def main():
         kind, st = decide_alert(bad, prev)
         sent = True
         if kind == "alert":
-            report = html.escape(format_report(issues), quote=False)
-            tg_msg = (f"<b>🚨 營收追蹤器告警</b>\n\n<pre>{report}</pre>\n"
-                      f"<i>同一個問題持續中不會再推，修好會推一則恢復。</i>")
+            tg_msg = format_tg_alert(issues, bad, prev.get("keys") or [])
             sent = send_telegram(tg_msg)
             logger.info("已發送 TG 告警" if sent else "TG 告警送出失敗 (下次再試)")
         elif kind == "recover":
-            tg_msg = (f"<b>✅ 營收追蹤器恢復正常</b>\n"
-                      f"從 {html.escape(str(prev.get('since', '?'))[:16].replace('T', ' '))} 開始的問題已解除"
-                      f"（{html.escape('、'.join(prev.get('keys') or []))}）")
+            tg_msg = format_tg_recover(prev)
             sent = send_telegram(tg_msg)
             logger.info("已發送 TG 恢復" if sent else "TG 恢復送出失敗 (下次再試)")
         elif bad:
