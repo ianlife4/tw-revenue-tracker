@@ -315744,16 +315744,26 @@
         "year": 2021,
         "month": 11,
         "revenue": 558339000.0
+      },
+      {
+        "t_date": "2026-12-04",
+        "t_close": 553.0,
+        "t1_date": "2026-12-07",
+        "t1_close": 504.0,
+        "t1_pct": -8.86,
+        "year": 2026,
+        "month": 11,
+        "revenue": 1153633000.0
       }
     ],
-    "avg_t1": -3.21,
+    "avg_t1": -6.04,
     "median_t1": -3.21,
     "max_t1": -3.21,
-    "min_t1": -3.21,
+    "min_t1": -8.86,
     "hit_rate": 0.0,
-    "count": 1,
+    "count": 2,
     "typical_filing_day": 6,
-    "cached_at": "2026-12-05T21:57:51.888171",
+    "cached_at": "2026-12-12T22:32:26.794327",
     "stock_name": "愛普*",
     "market": "sii",
     "current_filing_date": "2026-12-06"
