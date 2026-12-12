@@ -22,6 +22,12 @@
 環境變數 (TG 通知):
   TELEGRAM_BOT_TOKEN  -- TG bot token
   TELEGRAM_CHAT_ID    -- 收件 chat id
+  TG_ALERT_CHAT_ID    -- (選用, 2026-12-12) 有設就把警報/恢復送到「系統警報」群, 送不出去再退回上面那組
+  TG_ALERT_BOT_TOKEN  -- (選用) 送系統警報群用的 bot; 沒設就用 TELEGRAM_BOT_TOKEN
+  台灣時間 23:00–07:30 送出時帶 disable_notification (照送, 只是不響)
+
+GitHub Actions 狀態 (第 5 項, ci_*) 只印 log / 寫 step summary, 不推 TG (2026-12-12):
+「workflow 沒跑成功」由 aurora-cron 跑完檢查推 (觸發後 60 分鐘), 同一件事只留一個來源。
 """
 import os
 import re
@@ -456,26 +462,86 @@ def format_tg_recover(prev: dict) -> str:
                      + [f"• {esc(_key_label(k))}" for k in keys])
 
 
+# ---- GitHub Actions 狀態檢查: 不推 TG (2026-12-12 TG 通知整理第 2 批) ----
+# 「workflow 跑失敗 / 太久沒跑」aurora-cron 已會推 (觸發後 60 分鐘沒跑成功), 這裡同一件事只印 log + step summary。
+CI_KEYS = {"ci_check_failed", "no_ci_runs", "ci_failed", "ci_no_recent_run", "ci_consecutive_failures", "ci_check_error"}
+
+
+def _is_ci(key) -> bool:
+    k = str(key or "")
+    return k in CI_KEYS or k.startswith("ci_")
+
+
+def _drop_ci_state(prev: dict) -> dict:
+    """舊狀態檔裡的 ci_* 不算: 否則升級後第一輪會推一則「GitHub Actions … 已解除」的假恢復"""
+    keys = [k for k in (prev.get("keys") or []) if not _is_ci(k)]
+    if not keys:
+        return {}
+    return {**prev, "keys": keys}
+
+
+def _report_ci_only(ci_issues: list) -> None:
+    """CI 檢查結果只寫 log 與 GitHub step summary"""
+    bad = [i for i in ci_issues if i.level in ("error", "warn")]
+    if bad:
+        logger.info("GitHub Actions 狀態 (不推 TG, aurora-cron 負責): " + "; ".join(i.msg for i in bad))
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path or not ci_issues:
+        return
+    icon = {"error": "🔴", "warn": "🟡", "ok": "✅"}
+    lines = ["### 營收 supervisor：GitHub Actions 狀態（不推 TG，由 aurora-cron 推「60 分鐘沒跑成功」）", ""]
+    lines += [f"- {icon.get(i.level, '')} {i.msg}" for i in ci_issues]
+    try:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n\n")
+    except Exception as e:
+        logger.warning(f"step summary 寫不進去: {e}")
+
+
+def _quiet_now(now=None) -> bool:
+    """台灣時間 23:00–07:30 → True (送出時帶 disable_notification)"""
+    t = now or datetime.now(TW_TZ)
+    if t.tzinfo is not None:
+        t = t.astimezone(TW_TZ)           # 傳進來的是 UTC 等其他時區也換成台灣時間再判斷
+    m = t.hour * 60 + t.minute
+    return m >= 23 * 60 or m < 7 * 60 + 30
+
+
+def _tg_targets() -> list:
+    """[(名稱, token, chat)] 依序試: 有 TG_ALERT_CHAT_ID → 系統警報群優先, 原本那組保底; 沒設 → 照舊。
+    GitHub secrets 沒設時是空字串, 一律當沒設。"""
+    env = lambda k: (os.environ.get(k) or "").strip()
+    legacy = ("legacy", env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID"))
+    out = []
+    if env("TG_ALERT_CHAT_ID"):
+        out.append(("alert", env("TG_ALERT_BOT_TOKEN") or legacy[1], env("TG_ALERT_CHAT_ID")))
+    if not any(t[1:] == legacy[1:] for t in out):
+        out.append(legacy)
+    return [t for t in out if t[1] and t[2]]
+
+
 def send_telegram(message: str) -> bool:
-    """發送 TG 通知"""
+    """發送 TG 警報/恢復。先送系統警報群 (有設的話), 送不出去退回原本那組 —— 警報不能掉。"""
     import requests
-    token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID")
-    if not token or not chat_id:
+    targets = _tg_targets()
+    if not targets:
         logger.warning("TG 環境變數未設定，跳過通知")
         return False
-
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
-    try:
-        r = requests.post(url, json={
-            "chat_id": chat_id,
-            "text": message,
-            "parse_mode": "HTML",
-        }, timeout=10)
-        return r.status_code == 200
-    except Exception as e:
-        logger.error(f"TG 發送失敗: {e}")
-        return False
+    silent = _quiet_now()
+    for name, token, chat_id in targets:
+        payload = {"chat_id": chat_id, "text": message, "parse_mode": "HTML"}
+        if silent:
+            payload["disable_notification"] = True
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=10)
+            if r.status_code == 200:
+                if name != targets[0][0]:
+                    logger.warning(f"TG 改用保底 ({name}) 送出")
+                return True
+            logger.error(f"TG 發送失敗 ({name}): HTTP {r.status_code}")
+        except Exception as e:
+            logger.error(f"TG 發送失敗 ({name}): {type(e).__name__}")   # 不印 e: requests 的錯誤字串會帶 URL (含 token)
+    return False
 
 
 def main():
@@ -500,13 +566,17 @@ def main():
         print(report)
 
     # TG 通知: 新壞掉推一次、恢復推一次 (同一個問題持續中不重複推)
+    # GitHub Actions 狀態 (ci_*) 不推 TG、不進去重狀態, 只寫 log / step summary (aurora-cron 負責)
     if use_tg:
-        bad = [i.key for i in errors] + ([i.key for i in warns] if strict else [])
-        prev = _load_alert_state()
+        _report_ci_only([i for i in issues if _is_ci(i.key)])
+        tg_issues = [i for i in issues if not _is_ci(i.key)]
+        bad = [i.key for i in errors if not _is_ci(i.key)] + \
+              ([i.key for i in warns if not _is_ci(i.key)] if strict else [])
+        prev = _drop_ci_state(_load_alert_state())
         kind, st = decide_alert(bad, prev)
         sent = True
         if kind == "alert":
-            tg_msg = format_tg_alert(issues, bad, prev.get("keys") or [])
+            tg_msg = format_tg_alert(tg_issues, bad, prev.get("keys") or [])
             sent = send_telegram(tg_msg)
             logger.info("已發送 TG 告警" if sent else "TG 告警送出失敗 (下次再試)")
         elif kind == "recover":
@@ -518,10 +588,11 @@ def main():
         if sent:
             _save_alert_state(st)
 
-    # Exit code
-    if errors:
+    # Exit code: GitHub Actions 狀態 (ci_*) 不算 (2026-12-12) —— 只寫 log / step summary,
+    # 否則上一輪失敗會讓這一輪也被判失敗, 又觸發 aurora-cron 的「沒跑成功」。資料品質問題照舊 exit 2。
+    if any(not _is_ci(i.key) for i in errors):
         sys.exit(2)
-    if strict and warns:
+    if strict and any(not _is_ci(i.key) for i in warns):
         sys.exit(1)
     sys.exit(0)
 

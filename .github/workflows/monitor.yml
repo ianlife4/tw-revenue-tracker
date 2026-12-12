@@ -136,11 +136,15 @@ jobs:
           key: supervisor-alert-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: supervisor-alert-
 
+      # 2026-12-12: TG_ALERT_* 是選用的「系統警報」群（沒設 = 空字串 = 照舊送上面那組）；
+      #   台灣 23:00–07:30 靜音送出；GitHub Actions 狀態檢查不推 TG（aurora-cron 推「60 分鐘沒跑成功」）
       - name: Health supervisor
         if: always()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TG_ALERT_BOT_TOKEN: ${{ secrets.TG_ALERT_BOT_TOKEN }}
+          TG_ALERT_CHAT_ID: ${{ secrets.TG_ALERT_CHAT_ID }}
         run: python supervisor.py --tg
 
       - name: Save supervisor alert state
