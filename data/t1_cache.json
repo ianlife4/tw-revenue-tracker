@@ -315790,16 +315790,26 @@
         "year": 2022,
         "month": 11,
         "revenue": 765128000.0
+      },
+      {
+        "t_date": "2026-12-04",
+        "t_close": 140.5,
+        "t1_date": "2026-12-07",
+        "t1_close": 142.5,
+        "t1_pct": 1.42,
+        "year": 2026,
+        "month": 11,
+        "revenue": 1033551000.0
       }
     ],
-    "avg_t1": 0.39,
-    "median_t1": 2.51,
+    "avg_t1": 0.74,
+    "median_t1": 1.42,
     "max_t1": 2.51,
     "min_t1": -1.72,
-    "hit_rate": 50.0,
-    "count": 2,
+    "hit_rate": 66.7,
+    "count": 3,
     "typical_filing_day": 6,
-    "cached_at": "2026-12-06T08:13:41.063393",
+    "cached_at": "2026-12-13T09:47:49.868524",
     "stock_name": "研揚",
     "market": "sii",
     "current_filing_date": "2026-12-06"
