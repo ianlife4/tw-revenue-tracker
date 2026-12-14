@@ -589,8 +589,11 @@ def main():
             _save_alert_state(st)
 
     # Exit code: GitHub Actions 狀態 (ci_*) 不算 (2026-12-12) —— 只寫 log / step summary,
-    # 否則上一輪失敗會讓這一輪也被判失敗, 又觸發 aurora-cron 的「沒跑成功」。資料品質問題照舊 exit 2。
-    if any(not _is_ci(i.key) for i in errors):
+    # 否則上一輪失敗會讓這一輪也被判失敗, 又觸發 aurora-cron 的「沒跑成功」。
+    # 2026-12-14 (IAN「照建議」): 帶 --tg 時, 資料品質問題由上面的 TG 一則負責 (壞一次、恢復一次), 不再讓 run 變紅 ——
+    # 否則 aurora-cron 看到 run 失敗又推一則「沒跑成功」。只有 TG 沒送出去 (警報會掉) 才照舊 exit 2, 讓 aurora-cron 當保底。
+    # 代價: 資料品質出錯時 GitHub 上看不到紅燈 (警報照樣進系統警報群)。本機手動跑 (沒帶 --tg) 照舊 exit 2。
+    if any(not _is_ci(i.key) for i in errors) and not (use_tg and sent):
         sys.exit(2)
     if strict and any(not _is_ci(i.key) for i in warns):
         sys.exit(1)
