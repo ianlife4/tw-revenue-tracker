@@ -183,9 +183,9 @@ def check_data_completeness() -> list[Issue]:
         missing_markets = [k for k in ["sii", "otc", "emerging", "pub"] if markets.get(k, 0) == 0]
 
         # 該月該完成 (今天 > 該月的次月 15 日)
-        deadline_passed = (now.year, now.month) > (y, m) and (
-            now.year > y or (now.year == y and now.month > m + 1) or (now.day > 15)
-        )
+        # 直接比對實際期限 (次月 15 日)；舊寫法 now.year > y 一跨年就成立，1/1 會把 12 月誤判成已過期
+        ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+        deadline_passed = (now.year, now.month, now.day) > (ny, nm, 15)
 
         if cnt < 1500 and deadline_passed:
             issues.append(Issue(
