@@ -255,8 +255,12 @@ def generate_realtime_html(state: dict, current_df: pd.DataFrame, full_df: pd.Da
         full_df = pd.read_csv(CACHE_FILE, dtype={"stock_id": str})
 
     # 生成預警清單 (申報前就能看到)
+    # 2026-12-26 優化24：頁面預設不顯示 (config.SHOW_T1_PREFILING)；程式與 t1_cache.json 保留
+    from config import SHOW_T1_PREFILING
     prefiling_alerts = []
-    if full_df is not None and not full_df.empty:
+    if not SHOW_T1_PREFILING:
+        logger.info("T-1 預警清單：頁面開關關閉 (SHOW_T1_PREFILING)，不顯示")
+    elif full_df is not None and not full_df.empty:
         # 已申報且創新高的 stock_id (從歷史月報取)
         filed_high_ids = set()
         # 從 current_df 找出已申報的 stock_id

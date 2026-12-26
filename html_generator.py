@@ -357,6 +357,13 @@ header .update-time {{
     font-size: 0.8rem;
 }}
 
+.tag.tag-restated {{
+    background: #5fa8ff1a;
+    color: #5fa8ff;
+    border-color: #5fa8ff44;
+    margin-left: 4px;
+}}
+
 .tag {{
     display: inline-block;
     background: #f06d8a22;
@@ -699,18 +706,48 @@ header .update-time {{
     background: #ff8c4215;
 }}
 
-/* 排序模式下隱藏產業分組標題 */
-body.sort-mode .industry-header {{
+/* 排序模式下隱藏產業分組標題 (選「依產業分組」時保留) */
+body.sort-mode:not(.sort-grouped) .industry-header {{
     display: none;
 }}
 
-body.sort-mode .industry-section {{
+/* 排序範圍切換列 (全市場一起排 / 依產業分組)，只在排序模式出現 */
+.sort-group-bar {{
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+    font-size: 0.85rem;
+}}
+body.sort-mode .sort-group-bar {{
+    display: flex;
+}}
+.sort-group-bar .sg-label {{
+    color: #8b949e;
+}}
+.sort-group-bar .sg-btn {{
+    padding: 4px 12px;
+    font-size: 0.82rem;
+    color: #c9d1d9;
+    background: #11161f;
+    border: 1px solid #2a3240;
+    border-radius: 14px;
+    cursor: pointer;
+}}
+.sort-group-bar .sg-btn.active {{
+    color: #ff8c42;
+    border-color: #ff8c42;
+    background: #ff8c4215;
+}}
+
+body.sort-mode:not(.sort-grouped) .industry-section {{
     background: transparent;
     border: none;
     margin-bottom: 0;
 }}
 
-body.sort-mode .stock-grid {{
+body.sort-mode:not(.sort-grouped) .stock-grid {{
     padding: 0;
 }}
 
@@ -1504,28 +1541,82 @@ document.querySelectorAll('.view-btn').forEach(btn => {{
         if (!attr) return;
 
         document.body.classList.add('sort-mode');
+        ensureGroupBar();
 
-        // 對當前可見的 panel 排序
+        const cmp = (a, b) => {{
+            const va = parseFloat(a.getAttribute(attr));
+            const vb = parseFloat(b.getAttribute(attr));
+            const na = isNaN(va) ? -Infinity : va;
+            const nb = isNaN(vb) ? -Infinity : vb;
+            return asc ? (na - nb) : (nb - na);
+        }};
+
         document.querySelectorAll('.market-panel').forEach(panel => {{
-            const grids = panel.querySelectorAll('.stock-grid');
-            grids.forEach(grid => {{
-                const cards = Array.from(grid.querySelectorAll('.stock-card'));
-                if (cards.length === 0) return;
-
-                cards.sort((a, b) => {{
-                    const va = parseFloat(a.getAttribute(attr));
-                    const vb = parseFloat(b.getAttribute(attr));
-                    const na = isNaN(va) ? -Infinity : va;
-                    const nb = isNaN(vb) ? -Infinity : vb;
-                    return asc ? (na - nb) : (nb - na);
+            // 記下每張卡原本所在的產業 grid (切回「依產業分組」時放回去)
+            panel.querySelectorAll('.industry-section:not(.sort-merged) .stock-grid').forEach(grid => {{
+                grid.querySelectorAll('.stock-card').forEach(c => {{
+                    if (!homeGrid.has(c)) homeGrid.set(c, grid);
                 }});
-
-                cards.forEach(c => grid.appendChild(c));
             }});
+            const allCards = Array.from(panel.querySelectorAll('.stock-card'));
+            if (allCards.length === 0) return;
+
+            if (groupByIndustry) {{
+                // 依產業分組：放回原產業，各自排序
+                allCards.forEach(c => {{ const g = homeGrid.get(c); if (g && c.parentNode !== g) g.appendChild(c); }});
+                panel.querySelectorAll('.industry-section:not(.sort-merged) .stock-grid').forEach(grid => {{
+                    Array.from(grid.querySelectorAll('.stock-card')).sort(cmp).forEach(c => grid.appendChild(c));
+                }});
+            }} else {{
+                // 預設：全市場一起排 (REV-2)
+                const grid = getMergedGrid(panel);
+                allCards.sort(cmp).forEach(c => grid.appendChild(c));
+            }}
         }});
 
         applyDateFilter();
         applySearch();
+        if (window._applyAllFilters) window._applyAllFilters();
+    }}
+
+    // ===== 全市場排序 / 依產業分組 切換 =====
+    let groupByIndustry = false;
+    const homeGrid = new Map();
+
+    function getMergedGrid(panel) {{
+        let sec = panel.querySelector('.industry-section.sort-merged');
+        if (!sec) {{
+            sec = document.createElement('div');
+            sec.className = 'industry-section sort-merged';
+            const grid = document.createElement('div');
+            grid.className = 'stock-grid';
+            const hdr = panel.querySelector('.compact-header');
+            if (hdr) grid.appendChild(hdr.cloneNode(true));
+            sec.appendChild(grid);
+            panel.insertBefore(sec, panel.firstChild);
+        }}
+        return sec.querySelector('.stock-grid');
+    }}
+
+    function ensureGroupBar() {{
+        if (document.getElementById('sortGroupBar')) return;
+        const firstPanel = document.querySelector('.market-panel');
+        if (!firstPanel) return;
+        const bar = document.createElement('div');
+        bar.id = 'sortGroupBar';
+        bar.className = 'sort-group-bar';
+        bar.innerHTML = '<span class="sg-label">排序範圍</span>'
+            + '<button type="button" class="sg-btn active" data-group="0">全市場一起排</button>'
+            + '<button type="button" class="sg-btn" data-group="1">依產業分組</button>';
+        firstPanel.parentNode.insertBefore(bar, firstPanel);
+        bar.addEventListener('click', function(e) {{
+            const btn = e.target.closest('.sg-btn');
+            if (!btn) return;
+            groupByIndustry = btn.dataset.group === '1';
+            bar.querySelectorAll('.sg-btn').forEach(b => b.classList.toggle('active', b === btn));
+            document.body.classList.toggle('sort-grouped', groupByIndustry);
+            if (currentSort) doSort(currentSort, sortAsc);
+        }});
     }}
 
     // ===== 日期篩選 =====
@@ -1551,7 +1642,7 @@ document.querySelectorAll('.view-btn').forEach(btn => {{
                 }}
             }} else {{
                 const cardDate = card.dataset.filingDate || card.dataset.date || '';
-                if (cardDate === currentDate || cardDate.startsWith(currentDate)) {{
+                if (cardDate === currentDate) {{
                     card.removeAttribute('data-date-hidden');
                     if (!card.getAttribute('data-search-hidden')) {{
                         card.style.display = '';
@@ -1854,7 +1945,7 @@ STOCK_CARD_TEMPLATE = """
                 </div>
                 <div class="detail-row">
                     <span class="revenue-label">當月營收</span>
-                    <span class="tag">創同期新高</span>
+                    <span class="tag">創同期新高</span>{restated_tag}
                 </div>
                 {date_row_html}
                 <div class="detail-row">
@@ -2014,6 +2105,54 @@ def _load_id_set(filename: str) -> set:
 _FUTURES_IDS = None
 _CB_IDS = None
 
+# 交換債 (標的不是發行公司本身) → 標的公司代號
+_CB_EXCHANGE_MAP = {"140201": "1102", "140202": "2903"}
+_CB_LIVE_FILE = "cb_issuers_live.txt"
+
+
+def _load_cb_ids() -> set:
+    """「有發可轉債」名單 (2026-12-26 REV-1)。
+    每次產生頁面時從 CB 競拍管理的 cbas_data.json (bonds + market_unquoted) 算出流通中 CB 的公司代號，
+    成功就寫一份 data/cb_issuers_live.txt；抓不到 → 沿用 cb_issuers_live.txt → 再退回舊的 cb_issuers.txt，
+    不讓「有發可轉債」篩選變空。"""
+    import os as _os
+    import json as _json
+    import logging as _logging
+    import urllib.request as _ur
+    log = _logging.getLogger(__name__)
+    try:
+        from config import CB_DATA_URL
+        req = _ur.Request(CB_DATA_URL, headers={"User-Agent": "Mozilla/5.0 tw-revenue-tracker"})
+        with _ur.urlopen(req, timeout=20) as r:
+            data = _json.loads(r.read().decode("utf-8"))
+        items = list(data.get("bonds") or [])
+        mu = data.get("market_unquoted") or {}
+        items += list(mu.get("items") or []) if isinstance(mu, dict) else list(mu)
+        ids = set()
+        for it in items:
+            code = str((it or {}).get("cb_code") or "").strip()
+            if not code.isdigit() or len(code) < 5:
+                continue
+            ids.add(_CB_EXCHANGE_MAP.get(code, code[:4]))
+        if len(ids) < 50:
+            raise ValueError(f"cbas_data.json 只算出 {len(ids)} 家，疑似資料不完整")
+        try:
+            path = _os.path.join(_os.path.dirname(__file__), "data", _CB_LIVE_FILE)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("\n".join(sorted(ids)) + "\n")
+        except Exception as e:
+            log.warning(f"CB 名單快取寫入失敗: {e}")
+        log.info(f"有發可轉債名單: cbas_data.json {len(ids)} 家")
+        return ids
+    except Exception as e:
+        ids = _load_id_set(_CB_LIVE_FILE)
+        if ids:
+            log.warning(f"CB 名單抓取失敗 ({e})，沿用上次的 {_CB_LIVE_FILE} ({len(ids)} 家)")
+            return ids
+        ids = _load_id_set("cb_issuers.txt")
+        log.warning(f"CB 名單抓取失敗 ({e})，退回舊名單 cb_issuers.txt ({len(ids)} 家)")
+        return ids
+
 
 def _build_cards(df: pd.DataFrame, current_year: int = 0, current_month: int = 0) -> str:
     """為一組股票 DataFrame 生成卡片 HTML"""
@@ -2021,7 +2160,7 @@ def _build_cards(df: pd.DataFrame, current_year: int = 0, current_month: int = 0
     if _FUTURES_IDS is None:
         _FUTURES_IDS = _load_id_set("stock_futures.txt")
     if _CB_IDS is None:
-        _CB_IDS = _load_id_set("cb_issuers.txt")
+        _CB_IDS = _load_cb_ids()
 
     cards = ""
     for _, row in df.iterrows():
@@ -2136,6 +2275,8 @@ def _build_cards(df: pd.DataFrame, current_year: int = 0, current_month: int = 0
             industry=row.get("industry", ""),
             has_futures="1" if sid in _FUTURES_IDS else "0",
             has_cb="1" if sid in _CB_IDS else "0",
+            restated_tag=(' <span class="tag tag-restated" title="本次申報附的去年同月營收與舊資料不同，年增率與新高比對都用重編後的數字">去年重編</span>'
+                          if row.get("py_restated", False) == True else ""),  # noqa: E712 (numpy bool / NaN)
             yoy_display=f"{yoy_val:+.2f}%" if yoy_val != 0 else "N/A",
             yoy_class="" if yoy_val >= 0 else "negative",
             mom_display=f"{mom_val:+.2f}%" if mom_val != 0 else "N/A",

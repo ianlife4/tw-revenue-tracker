@@ -34,6 +34,26 @@ def find_revenue_new_highs(
         logger.warning("無歷史資料可比對")
         return pd.DataFrame()
 
+    # 去年同月重編 (2026-12-26 REV-6)：本次申報附的「去年當月營收」跟資料庫存的不同 → 公司重編過去年數字。
+    # 年增率用的是申報附的重編值，新高比對也改用重編值，兩邊一致；卡片標「去年重編」。
+    restated_ids = set()
+    prev_year = current_year - 1
+    if "prev_year_revenue" in current_df.columns and prev_year in past_years:
+        restated_map = current_df.set_index("stock_id")["prev_year_revenue"]
+        restated_map = restated_map[restated_map.notna() & (restated_map > 0)]
+        py_df = past_years[prev_year].copy()
+        new_val = py_df["stock_id"].map(restated_map)
+        old_val = pd.to_numeric(py_df["revenue"], errors="coerce")
+        diff = (new_val - old_val).abs()
+        # MOPS 以千元申報 (×1000)，差 1 千元以內視為四捨五入
+        mask = new_val.notna() & old_val.notna() & (diff > 1000) & (diff > old_val.abs() * 0.0005)
+        if mask.any():
+            restated_ids = set(py_df.loc[mask, "stock_id"].astype(str))
+            py_df.loc[mask, "revenue"] = new_val[mask]
+            past_years = dict(past_years)
+            past_years[prev_year] = py_df
+            logger.info(f"去年同月重編: {len(restated_ids)} 檔改用申報附的重編值比對")
+
     # 彙整歷史同月最高營收
     past_frames = []
     for year, df in past_years.items():
@@ -60,6 +80,8 @@ def find_revenue_new_highs(
 
     if new_highs.empty:
         return new_highs
+
+    new_highs["py_restated"] = new_highs["stock_id"].astype(str).isin(restated_ids)
 
     # 計算超越幅度
     new_highs["exceed_pct"] = (

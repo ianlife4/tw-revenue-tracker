@@ -32,3 +32,11 @@ def get_current_period() -> tuple[int, int]:
     if now.month == 1:
         return now.year - 1, 12
     return now.year, now.month - 1
+
+# 即時頁「T-1 預警清單」開關 (2026-12-26 優化24：回測看不出效果，先從頁面拿掉)
+# 預設關閉；程式、data/t1_cache.json 與歷史資料都保留。
+# 本機要看：環境變數 SHOW_T1_PREFILING=1 再跑 monitor.py
+SHOW_T1_PREFILING = os.environ.get("SHOW_T1_PREFILING", "0").strip().lower() in ("1", "true", "yes", "on")
+
+# 「有發可轉債」名單來源 (2026-12-26 REV-1)：CB 競拍管理的 cbas_data.json (bonds + market_unquoted)
+CB_DATA_URL = "https://ianlife4.github.io/aurora/CB/cbas_data.json"

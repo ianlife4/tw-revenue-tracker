@@ -324,6 +324,13 @@ header .update-time {
     font-size: 0.8rem;
 }
 
+.tag.tag-restated {
+    background: #5fa8ff1a;
+    color: #5fa8ff;
+    border-color: #5fa8ff44;
+    margin-left: 4px;
+}
+
 .tag {
     display: inline-block;
     background: #f06d8a22;
@@ -666,18 +673,48 @@ header .update-time {
     background: #ff8c4215;
 }
 
-/* 排序模式下隱藏產業分組標題 */
-body.sort-mode .industry-header {
+/* 排序模式下隱藏產業分組標題 (選「依產業分組」時保留) */
+body.sort-mode:not(.sort-grouped) .industry-header {
     display: none;
 }
 
-body.sort-mode .industry-section {
+/* 排序範圍切換列 (全市場一起排 / 依產業分組)，只在排序模式出現 */
+.sort-group-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+    font-size: 0.85rem;
+}
+body.sort-mode .sort-group-bar {
+    display: flex;
+}
+.sort-group-bar .sg-label {
+    color: #8b949e;
+}
+.sort-group-bar .sg-btn {
+    padding: 4px 12px;
+    font-size: 0.82rem;
+    color: #c9d1d9;
+    background: #11161f;
+    border: 1px solid #2a3240;
+    border-radius: 14px;
+    cursor: pointer;
+}
+.sort-group-bar .sg-btn.active {
+    color: #ff8c42;
+    border-color: #ff8c42;
+    background: #ff8c4215;
+}
+
+body.sort-mode:not(.sort-grouped) .industry-section {
     background: transparent;
     border: none;
     margin-bottom: 0;
 }
 
-body.sort-mode .stock-grid {
+body.sort-mode:not(.sort-grouped) .stock-grid {
     padding: 0;
 }
 
@@ -165020,28 +165057,82 @@ document.querySelectorAll('.view-btn').forEach(btn => {
         if (!attr) return;
 
         document.body.classList.add('sort-mode');
+        ensureGroupBar();
 
-        // 對當前可見的 panel 排序
+        const cmp = (a, b) => {
+            const va = parseFloat(a.getAttribute(attr));
+            const vb = parseFloat(b.getAttribute(attr));
+            const na = isNaN(va) ? -Infinity : va;
+            const nb = isNaN(vb) ? -Infinity : vb;
+            return asc ? (na - nb) : (nb - na);
+        };
+
         document.querySelectorAll('.market-panel').forEach(panel => {
-            const grids = panel.querySelectorAll('.stock-grid');
-            grids.forEach(grid => {
-                const cards = Array.from(grid.querySelectorAll('.stock-card'));
-                if (cards.length === 0) return;
-
-                cards.sort((a, b) => {
-                    const va = parseFloat(a.getAttribute(attr));
-                    const vb = parseFloat(b.getAttribute(attr));
-                    const na = isNaN(va) ? -Infinity : va;
-                    const nb = isNaN(vb) ? -Infinity : vb;
-                    return asc ? (na - nb) : (nb - na);
+            // 記下每張卡原本所在的產業 grid (切回「依產業分組」時放回去)
+            panel.querySelectorAll('.industry-section:not(.sort-merged) .stock-grid').forEach(grid => {
+                grid.querySelectorAll('.stock-card').forEach(c => {
+                    if (!homeGrid.has(c)) homeGrid.set(c, grid);
                 });
-
-                cards.forEach(c => grid.appendChild(c));
             });
+            const allCards = Array.from(panel.querySelectorAll('.stock-card'));
+            if (allCards.length === 0) return;
+
+            if (groupByIndustry) {
+                // 依產業分組：放回原產業，各自排序
+                allCards.forEach(c => { const g = homeGrid.get(c); if (g && c.parentNode !== g) g.appendChild(c); });
+                panel.querySelectorAll('.industry-section:not(.sort-merged) .stock-grid').forEach(grid => {
+                    Array.from(grid.querySelectorAll('.stock-card')).sort(cmp).forEach(c => grid.appendChild(c));
+                });
+            } else {
+                // 預設：全市場一起排 (REV-2)
+                const grid = getMergedGrid(panel);
+                allCards.sort(cmp).forEach(c => grid.appendChild(c));
+            }
         });
 
         applyDateFilter();
         applySearch();
+        if (window._applyAllFilters) window._applyAllFilters();
+    }
+
+    // ===== 全市場排序 / 依產業分組 切換 =====
+    let groupByIndustry = false;
+    const homeGrid = new Map();
+
+    function getMergedGrid(panel) {
+        let sec = panel.querySelector('.industry-section.sort-merged');
+        if (!sec) {
+            sec = document.createElement('div');
+            sec.className = 'industry-section sort-merged';
+            const grid = document.createElement('div');
+            grid.className = 'stock-grid';
+            const hdr = panel.querySelector('.compact-header');
+            if (hdr) grid.appendChild(hdr.cloneNode(true));
+            sec.appendChild(grid);
+            panel.insertBefore(sec, panel.firstChild);
+        }
+        return sec.querySelector('.stock-grid');
+    }
+
+    function ensureGroupBar() {
+        if (document.getElementById('sortGroupBar')) return;
+        const firstPanel = document.querySelector('.market-panel');
+        if (!firstPanel) return;
+        const bar = document.createElement('div');
+        bar.id = 'sortGroupBar';
+        bar.className = 'sort-group-bar';
+        bar.innerHTML = '<span class="sg-label">排序範圍</span>'
+            + '<button type="button" class="sg-btn active" data-group="0">全市場一起排</button>'
+            + '<button type="button" class="sg-btn" data-group="1">依產業分組</button>';
+        firstPanel.parentNode.insertBefore(bar, firstPanel);
+        bar.addEventListener('click', function(e) {
+            const btn = e.target.closest('.sg-btn');
+            if (!btn) return;
+            groupByIndustry = btn.dataset.group === '1';
+            bar.querySelectorAll('.sg-btn').forEach(b => b.classList.toggle('active', b === btn));
+            document.body.classList.toggle('sort-grouped', groupByIndustry);
+            if (currentSort) doSort(currentSort, sortAsc);
+        });
     }
 
     // ===== 日期篩選 =====
@@ -165067,7 +165158,7 @@ document.querySelectorAll('.view-btn').forEach(btn => {
                 }
             } else {
                 const cardDate = card.dataset.filingDate || card.dataset.date || '';
-                if (cardDate === currentDate || cardDate.startsWith(currentDate)) {
+                if (cardDate === currentDate) {
                     card.removeAttribute('data-date-hidden');
                     if (!card.getAttribute('data-search-hidden')) {
                         card.style.display = '';
