@@ -357,6 +357,16 @@ header .update-time {{
     font-size: 0.8rem;
 }}
 
+.tag.tag-strong {{
+    background: #f5b94222;
+    color: #f5b942;
+    border-color: #f5b94255;
+}}
+.tag.tag-lowbase {{
+    background: #8a94a61a;
+    color: #9aa4b6;
+    border-color: #8a94a644;
+}}
 .tag.tag-restated {{
     background: #5fa8ff1a;
     color: #5fa8ff;
@@ -812,6 +822,7 @@ body.sort-mode:not(.sort-grouped) .stock-grid {{
 }}
 
 .stock-card.growth-filtered,
+.stock-card.strong-filtered,
 .stock-card.futures-filtered,
 .stock-card.cb-filtered {{
     display: none !important;
@@ -1282,6 +1293,10 @@ footer {{
     <div class="toolbar">
         {date_filter_html}
         <div class="filter-toggle" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label class="chip-filter" data-filter="strong" title="當月營收創 2020 年以來單月歷史新高，而且年增率連 3 個月一個月比一個月高（當月年增為正）">
+                <input type="checkbox" id="strongFilter" style="cursor:pointer;"{strong_checked}>
+                <span>歷史新高＋連3月年增加速 ({strong_count})</span>
+            </label>
             <label class="growth-filter chip-filter" data-filter="growth">
                 <input type="checkbox" id="growthFilter" style="cursor:pointer;">
                 <span>YoY+MoM 都正</span>
@@ -1381,10 +1396,12 @@ document.querySelectorAll('.view-btn').forEach(btn => {{
     const growthCb = document.getElementById('growthFilter');
     const futuresCb = document.getElementById('futuresFilter');
     const cbCb = document.getElementById('cbFilter');
-    if (!growthCb && !futuresCb && !cbCb) return;
+    const strongCb = document.getElementById('strongFilter');
+    if (!growthCb && !futuresCb && !cbCb && !strongCb) return;
 
     function isCardTrulyVisible(card) {{
         if (card.classList.contains('growth-filtered')) return false;
+        if (card.classList.contains('strong-filtered')) return false;
         if (card.classList.contains('futures-filtered')) return false;
         if (card.classList.contains('cb-filtered')) return false;
         if (card.getAttribute('data-date-hidden')) return false;
@@ -1396,8 +1413,11 @@ document.querySelectorAll('.view-btn').forEach(btn => {{
         const wantGrowth = growthCb && growthCb.checked;
         const wantFutures = futuresCb && futuresCb.checked;
         const wantCb = cbCb && cbCb.checked;
+        const wantStrong = strongCb && strongCb.checked;
 
         document.querySelectorAll('.stock-card').forEach(card => {{
+            // 歷史新高＋連 3 月年增加速 (REV-4)
+            card.classList.toggle('strong-filtered', !!wantStrong && card.dataset.strong !== '1');
             // YoY+MoM 篩選
             if (wantGrowth) {{
                 const yoy = parseFloat(card.dataset.yoy || '0');
@@ -1458,7 +1478,7 @@ document.querySelectorAll('.view-btn').forEach(btn => {{
         }});
 
         // 隱藏空的產業區塊 + 更新產業計數
-        const anyFilter = wantGrowth || wantFutures || wantCb;
+        const anyFilter = wantGrowth || wantFutures || wantCb || wantStrong;
         document.querySelectorAll('.industry-section').forEach(sec => {{
             const grid = sec.querySelector('.stock-grid');
             if (!grid) return;
@@ -1480,6 +1500,7 @@ document.querySelectorAll('.view-btn').forEach(btn => {{
             [growthCb, wantGrowth],
             [futuresCb, wantFutures],
             [cbCb, wantCb],
+            [strongCb, wantStrong],
         ].forEach(([cb, on]) => {{
             if (!cb) return;
             const label = cb.closest('.chip-filter');
@@ -1487,9 +1508,11 @@ document.querySelectorAll('.view-btn').forEach(btn => {{
         }});
     }}
 
-    [growthCb, futuresCb, cbCb].forEach(cb => {{
+    [growthCb, futuresCb, cbCb, strongCb].forEach(cb => {{
         if (cb) cb.addEventListener('change', applyAllFilters);
     }});
+    // 預設勾選「歷史新高＋連3月年增加速」時，載入就套用
+    if (strongCb && strongCb.checked) applyAllFilters();
 
     // 日期篩選變更時，重新跑篩選
     document.addEventListener('click', function(e) {{
@@ -1544,6 +1567,11 @@ document.querySelectorAll('.view-btn').forEach(btn => {{
         ensureGroupBar();
 
         const cmp = (a, b) => {{
+            // 年增率排序：基期低的極端值不參加排序前段 (REV-4)
+            if (sortKey === 'yoy') {{
+                const la = a.dataset.lowbase === '1', lb = b.dataset.lowbase === '1';
+                if (la !== lb) return la ? 1 : -1;
+            }}
             const va = parseFloat(a.getAttribute(attr));
             const vb = parseFloat(b.getAttribute(attr));
             const na = isNaN(va) ? -Infinity : va;
@@ -1934,7 +1962,7 @@ INDUSTRY_SECTION_TEMPLATE = """
     </div>"""
 
 STOCK_CARD_TEMPLATE = """
-            <div class="stock-card" data-sid="{stock_id}" data-sname="{stock_name}" data-market="{market}" data-rev="{revenue_raw}" data-yoy="{yoy_raw}" data-mom="{mom_raw}" data-exceed="{exceed_raw}" data-date="{publish_date}" data-filing-date="{filing_date}" data-industry="{industry}" data-has-futures="{has_futures}" data-has-cb="{has_cb}">
+            <div class="stock-card" data-sid="{stock_id}" data-sname="{stock_name}" data-market="{market}" data-rev="{revenue_raw}" data-yoy="{yoy_raw}" data-mom="{mom_raw}" data-exceed="{exceed_raw}" data-date="{publish_date}" data-filing-date="{filing_date}" data-industry="{industry}" data-has-futures="{has_futures}" data-has-cb="{has_cb}" data-strong="{strong}" data-lowbase="{lowbase}">
                 <div class="top-row">
                     <div class="stock-info">
                         <span class="stock-name">{stock_name}</span>
@@ -1945,7 +1973,7 @@ STOCK_CARD_TEMPLATE = """
                 </div>
                 <div class="detail-row">
                     <span class="revenue-label">當月營收</span>
-                    <span class="tag">創同期新高</span>{restated_tag}
+                    <span class="tag">創同期新高</span>{strong_tag}{lowbase_tag}{restated_tag}
                 </div>
                 {date_row_html}
                 <div class="detail-row">
@@ -2104,6 +2132,70 @@ def _load_id_set(filename: str) -> set:
 
 _FUTURES_IDS = None
 _CB_IDS = None
+
+LOWBASE_YOY = 1000.0  # 年增率 >= 1000% 視為基期太低的極端值 (REV-4)
+_HIST_PIVOT = None
+
+
+def _load_hist_pivot():
+    """讀 data/all_revenue_mops.csv 做成 stock_id x 月序 的營收表 (每次產生只讀一次)"""
+    global _HIST_PIVOT
+    if _HIST_PIVOT is not None:
+        return _HIST_PIVOT
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "all_revenue_mops.csv")
+    try:
+        h = pd.read_csv(path, dtype={"stock_id": str},
+                        usecols=["stock_id", "revenue", "revenue_year", "revenue_month"])
+        h = h.dropna(subset=["revenue_year", "revenue_month"])
+        h["ym"] = h["revenue_year"].astype(int) * 12 + h["revenue_month"].astype(int) - 1
+        h = h.drop_duplicates(["stock_id", "ym"], keep="last")
+        _HIST_PIVOT = h.pivot(index="stock_id", columns="ym", values="revenue")
+    except Exception as e:  # 讀不到歷史就不標，不影響月報
+        logging.getLogger(__name__).warning(f"REV-4 歷史營收讀取失敗: {e}")
+        _HIST_PIVOT = pd.DataFrame()
+    return _HIST_PIVOT
+
+
+def _annotate_strength(df: pd.DataFrame, year: int, month: int) -> pd.DataFrame:
+    """REV-4：標「單月歷史新高＋連 3 月年增加速」(_strong) 與「基期低」(_lowbase)。
+    單月歷史新高 = 當月營收 > 歷史 CSV(2020 起) 當月以前所有月份的最大值。
+    連 3 月年增加速 = 年增率 當月 > 上月 > 上上月，且當月 > 0。
+    當月營收與年增率用本列 (即時申報) 的值，前兩個月的年增率由歷史 CSV 算。"""
+    df = df.copy()
+    df["_strong"] = False
+    df["_lowbase"] = False
+    if df.empty or not year or not month:
+        return df
+    piv = _load_hist_pivot()
+    cur = int(year) * 12 + int(month) - 1
+    def _v(sid, ym):
+        try:
+            x = piv.at[sid, ym]
+            return float(x) if pd.notna(x) else None
+        except (KeyError, ValueError):
+            return None
+    def _yoy(sid, ym):
+        a, b = _v(sid, ym), _v(sid, ym - 12)
+        return (a / b - 1) * 100 if a is not None and b and b > 0 else None
+    prior_cols = [c for c in piv.columns if c < cur] if not piv.empty else []
+    prior_max = piv[prior_cols].max(axis=1) if prior_cols else pd.Series(dtype=float)
+    strong, lowbase = [], []
+    for _, row in df.iterrows():
+        sid = str(row.get("stock_id", ""))
+        rev = row.get("revenue", None)
+        yoy0 = row.get("yoy_pct", None)
+        rev = float(rev) if pd.notna(rev) else None
+        yoy0 = float(yoy0) if pd.notna(yoy0) else None
+        lowbase.append(yoy0 is not None and yoy0 >= LOWBASE_YOY)
+        pm = prior_max.get(sid) if len(prior_max) else None
+        ath = rev is not None and rev > 0 and pm is not None and pd.notna(pm) and rev > float(pm)
+        y1, y2 = _yoy(sid, cur - 1), _yoy(sid, cur - 2)
+        acc = (yoy0 is not None and y1 is not None and y2 is not None
+               and yoy0 > 0 and yoy0 > y1 > y2)
+        strong.append(bool(ath and acc))
+    df["_strong"] = strong
+    df["_lowbase"] = lowbase
+    return df
 
 # 交換債 (標的不是發行公司本身) → 標的公司代號
 _CB_EXCHANGE_MAP = {"140201": "1102", "140202": "2903"}
@@ -2275,6 +2367,12 @@ def _build_cards(df: pd.DataFrame, current_year: int = 0, current_month: int = 0
             industry=row.get("industry", ""),
             has_futures="1" if sid in _FUTURES_IDS else "0",
             has_cb="1" if sid in _CB_IDS else "0",
+            strong="1" if row.get("_strong", False) == True else "0",  # noqa: E712
+            lowbase="1" if row.get("_lowbase", False) == True else "0",  # noqa: E712
+            strong_tag=(' <span class="tag tag-strong" title="單月歷史新高，且年增率連 3 個月加速">歷史新高＋加速</span>'
+                        if row.get("_strong", False) == True else ""),  # noqa: E712
+            lowbase_tag=(' <span class="tag tag-lowbase" title="去年同月營收太低，年增率是極端值；依年增率排序時排在最後">基期低</span>'
+                         if row.get("_lowbase", False) == True else ""),  # noqa: E712
             restated_tag=(' <span class="tag tag-restated" title="本次申報附的去年同月營收與舊資料不同，年增率與新高比對都用重編後的數字">去年重編</span>'
                           if row.get("py_restated", False) == True else ""),  # noqa: E712 (numpy bool / NaN)
             yoy_display=f"{yoy_val:+.2f}%" if yoy_val != 0 else "N/A",
@@ -2388,6 +2486,10 @@ def generate_html(df: pd.DataFrame, year: int, month: int, compare_years: int = 
     if df.empty:
         return _generate_empty_html(year, month, compare_years)
 
+    # REV-4 有效標籤
+    df = _annotate_strength(df, year, month)
+    strong_count = int(df["_strong"].sum())
+
     # 各市場計數
     sii_count = len(df[df["market"] == "sii"]) if "market" in df.columns else 0
     otc_count = len(df[df["market"] == "otc"]) if "market" in df.columns else 0
@@ -2470,6 +2572,8 @@ def generate_html(df: pd.DataFrame, year: int, month: int, compare_years: int = 
         emerging_count=emerging_count,
         pub_count=pub_count,
         industry_count=industries,
+        strong_count=strong_count,
+        strong_checked=" checked" if strong_count > 0 else "",
         date_filter_html=date_filter_html,
         alert_html=alert_html,
         prev_month_file=prev_month_file,
@@ -2504,6 +2608,8 @@ def _generate_empty_html(year: int, month: int, compare_years: int = 5) -> str:
         emerging_count=0,
         pub_count=0,
         industry_count=0,
+        strong_count=0,
+        strong_checked="",
         date_filter_html="",
         alert_html="",
         prev_month_file=f"{prev_y}_{prev_m:02d}.html",
