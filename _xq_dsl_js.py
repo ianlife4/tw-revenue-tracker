@@ -4,8 +4,11 @@
 - html_generator.py 透過 {xq_export_button} / {xq_export_js} placeholder 注入 (產生新月報)
 - patch_xq_export.py 匯入後字串級升級既有 output/*.html (CSV → .dsl)
 
-.dsl = XQ 原生 CFB / OLE2 格式。匯入 XQ 時會「取代」同名商品組合,
-不像 CSV 是 append → 不會累積重複資料。組合名固定「營收」。
+.dsl = XQ 原生 CFB / OLE2 格式。XQ 認組合只看檔案裡的 GUID、不看名稱 (2026-12-27 實測):
+同 GUID 再匯入 → 直接取代; 不同 GUID → 就算同名也會另存成「營收(1)」「營收(2)」。
+所以 GUID 寫死在 XQ_GROUP_ID (= 使用者 XQ 現有「營收」組合的識別碼),不能每次匯出重新產生。
+各匯出頁的 GUID 必須彼此不同 (掛牌雷達 xq_dsl.js、法說會 / CBAS worker.js、CB 管理 _html_scaffold.html)。
+組合名固定「營收」。
 
 CFB writer (_DSL_BUILDER_JS) 直接移植自 worker/worker.js 的法說會版
 (已用 Python olefile round-trip 驗證: tiny / medium / large 皆通),
@@ -21,6 +24,8 @@ var SEC = 512, MINI = 64, MINI_CUTOFF = 4096;
 var FREE = 0xFFFFFFFF, EOC = 0xFFFFFFFE, FATSECT = 0xFFFFFFFD;
 // 「營收」Big5 = C0 E7 A6 AC (TextEncoder 不支援 Big5,直接寫死)
 var GROUP_BIG5 = new Uint8Array([0xC0, 0xE7, 0xA6, 0xAC]);
+// XQ 認組合只看這個 GUID → 寫死,重複匯入才會取代同一個組合 (每次換新會變成「營收(1)(2)」)
+var XQ_GROUP_ID = '874F69A3-5BA9-4689-8020-266A6410CC22';
 
 function asciiBytes(s){
   var o = new Uint8Array(s.length);
@@ -33,12 +38,6 @@ function concatBytes(arrs){
   var out = new Uint8Array(total), off = 0;
   for (var j = 0; j < arrs.length; j++) { out.set(arrs[j], off); off += arrs[j].length; }
   return out;
-}
-function newGuid(){
-  if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID().toUpperCase();
-  var hex = '0123456789ABCDEF', g = '';
-  for (var i = 0; i < 32; i++) g += hex[Math.floor(Math.random()*16)];
-  return g.slice(0,8)+'-'+g.slice(8,12)+'-'+g.slice(12,16)+'-'+g.slice(16,20)+'-'+g.slice(20,32);
 }
 function writeDirEntry(view, bytes, off, name, etype, color, left, right, child, startSec, size){
   // UTF-16-LE name + null terminator, in first 64 bytes
@@ -61,8 +60,7 @@ function writeDirEntry(view, bytes, off, name, etype, color, left, right, child,
 }
 function buildXqDsl(stocks){
   // FileContentSymbolList_0 content: "1," + GUID + ";" + big5(組合名) + ",{code}.TW,..."
-  var guid = newGuid();
-  var head = asciiBytes('1,' + guid + ';');
+  var head = asciiBytes('1,' + XQ_GROUP_ID + ';');
   // 字尾: 興櫃 .TE / 其餘 .TW (由呼叫端在 s.suffix 帶入)
   var tailStr = ',' + stocks.map(function(s){ return s.code + (s.suffix || '.TW'); }).join(',');
   var tail = asciiBytes(tailStr);
@@ -161,9 +159,9 @@ function buildXqDsl(stocks){
 EXPORT_JS = (
     r"""
 // XQ 自選股 .dsl 匯出 (XQ 原生 CFB/OLE2,組合名「營收」)
-// xq-export-v2: 興櫃(emerging)字尾 .TE / 公發(pub)不匯出 / 其餘 .TW
+// xq-export-v3: 組合 GUID 寫死 / 興櫃(emerging)字尾 .TE / 公發(pub)不匯出 / 其餘 .TW
 // 取「當前可見」股票 — 尊重市場 tab + 日期 pill + 搜尋
-// .dsl 匯入 XQ 會「取代」同名商品組合,不像 CSV 是 append 累積重複
+// 重複匯入 XQ 會直接取代同一個「營收」組合 (靠固定 GUID),不會累積
 (function() {
     var btn = document.getElementById('exportXqCsv');
     var countBadge = document.getElementById('exportCount');
@@ -272,7 +270,7 @@ EXPORT_JS = (
 # 按鈕 — 維持 id="exportXqCsv" / 邊章 id="exportCount" (沿用既有 .export-btn CSS 與 JS 綁定)
 EXPORT_BUTTON_HTML = (
     '<button class="export-btn" id="exportXqCsv" type="button" '
-    'title="匯出當前篩選結果為 XQ 原生 .dsl 檔（組合名「營收」，匯入 XQ 會取代同名商品組合，不會 append 累積重複）">'
+    'title="匯出當前篩選結果為 XQ 原生 .dsl 檔（組合名「營收」，重複匯入 XQ 會直接取代上次匯入的那一組，不會累積）">'
     '&#128229; 匯出 XQ .dsl<span class="count-badge" id="exportCount"></span>'
     '<span style="font-size:0.62rem;opacity:0.55;margin-left:4px;">v3</span></button>'
 )

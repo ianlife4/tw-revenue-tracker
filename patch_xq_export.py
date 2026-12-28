@@ -1,15 +1,16 @@
 """
-升級 output/ 既有 HTML 的 XQ 匯出 → 最新版 (v2)。
+升級 output/ 既有 HTML 的 XQ 匯出 → 最新版 (v3)。
 
+v3 = v2 + 組合 GUID 寫死 (2026-12-28;每次新 GUID 會在 XQ 累積成「營收(1)(2)」)。
 v2 = XQ 原生 .dsl (CFB/OLE2) + 興櫃(emerging)字尾 .TE + 公發(pub)不匯出。
 能從以下任一舊版升級 (字串級替換,不重新渲染、不碰資料):
   - 舊 CSV 版 (`// XQ 自選股 CSV 匯出`)
-  - v1 .dsl 版 (`// XQ 自選股 .dsl 匯出`,全部 .TW、未排除公發)
+  - v1 / v2 .dsl 版 (`// XQ 自選股 .dsl 匯出`)
 
 同時為既有 .stock-card 注入 data-market (從各市場分頁 panel-sii/.../pub 推導
 sid→market),讓「全部」分頁也能正確判斷興櫃 / 排除公發。
 
-按鈕 / JS 來源同 html_generator.py: 共用模組 _xq_dsl_js。冪等 (已是 v2 就 skip)。
+按鈕 / JS 來源同 html_generator.py: 共用模組 _xq_dsl_js。冪等 (已是最新版就 skip)。
 重跑: python patch_xq_export.py
 """
 import os
@@ -20,7 +21,7 @@ from _xq_dsl_js import EXPORT_BUTTON_HTML, EXPORT_JS, EXPORT_CSS
 
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
 
-EXPORT_VERSION = "xq-export-v2"  # 出現在 EXPORT_JS 註解,用來判斷是否已是最新版
+EXPORT_VERSION = "xq-export-v3"  # 出現在 EXPORT_JS 註解,用來判斷是否已是最新版
 
 # 匯出按鈕 (id 固定,label 可能是 CSV 或 .dsl 版) — 整顆 <button ...>...</button>
 RE_BUTTON = re.compile(r'<button class="export-btn" id="exportXqCsv".*?</button>', re.DOTALL)
@@ -63,7 +64,7 @@ def patch_one(path: str) -> str:
     with open(path, "r", encoding="utf-8") as f:
         html = f.read()
 
-    # 已是 v2 (有版本標記 + 卡片已帶 data-market) → skip
+    # 已是最新版 (有版本標記 + 卡片已帶 data-market) → skip
     if EXPORT_VERSION in html and RE_CARD_HAS_MARKET.search(html):
         return "skip"
 
