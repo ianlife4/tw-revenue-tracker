@@ -48,6 +48,12 @@ jobs:
       - name: Pre-check (doctor)
         run: python doctor.py --ci
 
+      # 2026-12-29 REV-8：stock_list.csv (FinMind) 與 stock_futures.txt (期交所 openapi SSFLists) 每週重抓。
+      #   refresh_lists.py 看 data/lists_meta.json，未滿 7 天直接跳過；抓失敗或筆數 < 舊檔 80% 保留舊檔，下一班再試。
+      - name: Refresh stock lists (weekly)
+        continue-on-error: true
+        run: python refresh_lists.py
+
       # 每天 TW 06:30 (UTC 22:30) 跑 batch_scrape 補完整月資料
       # 用 schedule event 的 cron 字串判斷是否為 backfill 排程
       - name: Backfill (batch_scrape)
@@ -84,7 +90,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f output/ data/monitor_state.json data/monitor_state_*.json data/t1_cache.json data/all_revenue_mops.csv
+          git add -f output/ data/monitor_state.json data/monitor_state_*.json data/t1_cache.json data/all_revenue_mops.csv data/stock_list.csv data/stock_futures.txt
+          git add -f data/lists_meta.json 2>/dev/null || true   # refresh_lists.py 沒跑成時可能不存在
           if git diff --staged --quiet; then
             echo "No changes to commit"
             echo "changed=false" >> $GITHUB_OUTPUT
@@ -102,6 +109,11 @@ jobs:
       - name: Setup Pages
         if: steps.commit.outputs.changed == 'true'
         uses: actions/configure-pages@v5
+
+      # 2026-12-29 REV-9：output/ 裡的 *.bak (2026_03.html.bak) 不發布；只在這次 runner 的工作目錄刪，repo 的檔不動
+      - name: Exclude backup files from Pages
+        if: steps.commit.outputs.changed == 'true'
+        run: rm -f output/*.bak
 
       - name: Upload artifact
         if: steps.commit.outputs.changed == 'true'

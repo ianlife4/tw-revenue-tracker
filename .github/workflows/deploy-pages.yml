@@ -28,6 +28,10 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # 2026-12-29 REV-9：output/ 裡的 *.bak 不發布 (只刪 runner 工作目錄的，repo 的檔不動)
+      - name: Exclude backup files from Pages
+        run: rm -f output/*.bak
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

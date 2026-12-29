@@ -177,7 +177,7 @@ header .date-info {{
 }}
 
 header .update-time {{
-    color: #5b6779;
+    color: #7d8aa0;
     font-size: 0.8rem;
     margin-top: 4px;
 }}
@@ -569,7 +569,7 @@ header .update-time {{
 
 .chart-month-label {{
     font-size: 0.55rem;
-    color: #5b6779;
+    color: #7d8aa0;
     margin-top: 3px;
     white-space: nowrap;
     text-align: center;
@@ -687,7 +687,7 @@ header .update-time {{
 }}
 
 .date-filter .date-label {{
-    color: #5b6779;
+    color: #7d8aa0;
     font-size: 0.8rem;
     margin-right: 4px;
 }}
@@ -782,7 +782,7 @@ body.sort-mode:not(.sort-grouped) .stock-grid {{
 }}
 
 .search-bar input::placeholder {{
-    color: #5b6779;
+    color: #7d8aa0;
 }}
 
 .search-bar input:focus {{
@@ -951,7 +951,7 @@ body.compact .stock-name {{
 
 body.compact .stock-id {{
     font-size: 0.75rem;
-    color: #5b6779;
+    color: #7d8aa0;
     margin-left: 6px;
 }}
 
@@ -1104,7 +1104,7 @@ body.compact .industry-header h2 {{
 body.compact .compact-header {{
     display: table-row;
     font-size: 0.72rem;
-    color: #5b6779;
+    color: #7d8aa0;
     font-weight: 600;
     background: #11161f;
 }}
@@ -1204,7 +1204,7 @@ body.compact .stock-card:nth-child(odd):hover {{
 footer {{
     text-align: center;
     padding: 40px 20px;
-    color: #5b6779;
+    color: #7d8aa0;
     font-size: 0.8rem;
 }}
 
@@ -1951,7 +1951,7 @@ INDUSTRY_SECTION_TEMPLATE = """
             <div class="compact-header">
                 <span class="ch-col ch-name">股票</span>
                 <span class="ch-col ch-filing">申報日</span>
-                <span class="ch-col ch-rev" data-sort="rev">營收(百萬) <span class="sort-arrow">▼</span></span>
+                <span class="ch-col ch-rev" data-sort="rev">營收 <span class="sort-arrow">▼</span></span>
                 <span class="ch-col ch-yoy" data-sort="yoy">YoY% <span class="sort-arrow">▼</span></span>
                 <span class="ch-col ch-mom" data-sort="mom">MoM% <span class="sort-arrow">▼</span></span>
                 <span class="ch-col ch-exceed" data-sort="exceed">超越同期 <span class="sort-arrow">▼</span></span>
@@ -2439,7 +2439,7 @@ def _build_date_pills(df: pd.DataFrame) -> str:
                 display = f"{m}/{d}"
         except (ValueError, IndexError):
             pass
-        pills += f'<div class="date-pill" data-date="{display}">{display} <span style="font-size:0.65rem;color:#5b6779">({count})</span></div>\n            '
+        pills += f'<div class="date-pill" data-date="{display}">{display} <span style="font-size:0.65rem;color:#7d8aa0">({count})</span></div>\n            '
 
     return pills
 

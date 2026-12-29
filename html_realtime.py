@@ -33,7 +33,7 @@ def _fmt_revenue_million(val) -> str:
 def _pct_html(val, reverse=False) -> str:
     """百分比 HTML (紅正綠負)"""
     if pd.isna(val) or val == 0:
-        return '<span style="color:#5b6779">-</span>'
+        return '<span style="color:#7d8aa0">-</span>'
     v = float(val)
     if v > 0:
         color = "#f06d8a"
@@ -73,7 +73,7 @@ def generate_realtime_page(state: dict, current_df: pd.DataFrame,
     total_filed = state.get("total_filed", 0)
     last_check = state.get("last_check", "")
     last_new = state.get("last_new_filing", "尚無")
-    is_monitoring = True  # 腳本執行中就是偵測中
+    is_monitoring = True  # 產生頁面時一定剛偵測完；看頁面時是否逾時由前端依 data-checked 判斷 (REV-9)
 
     # 建立表格行
     rows_html = ""
@@ -182,6 +182,7 @@ def generate_realtime_page(state: dict, current_df: pd.DataFrame,
         last_new=last_new,
         status_dot=status_dot,
         status_text=status_text,
+        checked_iso=now.isoformat(timespec="seconds"),
         update_time=now.strftime("%Y-%m-%d %H:%M:%S"),
         rows=rows_html,
         compare_years=5,
@@ -241,11 +242,16 @@ header h1 {{
 
 .monitor-status {{
     font-size: 0.85rem;
-    color: #5b6779;
+    color: #7d8aa0;
 }}
 
 .monitor-status .status-active {{
     color: #4dd4ac;
+}}
+
+.monitor-status .status-stale {{
+    color: #f06d8a;
+    font-weight: 600;
 }}
 
 .stats-bar {{
@@ -380,7 +386,7 @@ header h1 {{
 }}
 
 .pf-count {{
-    color: #5b6779;
+    color: #7d8aa0;
     font-size: 0.75rem;
 }}
 
@@ -458,7 +464,7 @@ header h1 {{
 }}
 
 .search-input::placeholder {{
-    color: #5b6779;
+    color: #7d8aa0;
 }}
 
 .filter-count {{
@@ -610,7 +616,7 @@ tbody td {{
 
 .market-badge {{
     font-size: 0.65rem;
-    color: #5b6779;
+    color: #7d8aa0;
     background: #161c28;
     padding: 1px 5px;
     border-radius: 3px;
@@ -741,7 +747,7 @@ tbody td {{
     display: flex;
     gap: 2px;
     font-size: 0.5rem;
-    color: #5b6779;
+    color: #7d8aa0;
 }}
 
 .chart-labels span {{
@@ -754,7 +760,7 @@ tbody td {{
 footer {{
     text-align: center;
     padding: 30px 20px;
-    color: #5b6779;
+    color: #7d8aa0;
     font-size: 0.75rem;
 }}
 
@@ -788,9 +794,39 @@ footer {{
         </div>
         <div class="monitor-status">
             最新申報：{last_new} ·
-            <span class="status-active">{status_text}</span>
+            <span class="status-active" id="monStatus" data-checked="{checked_iso}">{status_text}</span>
             · 最後偵測：{last_check}
         </div>
+        <script>
+        // 2026-12-29 REV-9：「偵測中 ✓」改看最後偵測時間（= 這頁產生時間）。
+        // 申報期（台北每月 1~12 日）超過 3 小時、其他日子超過 1 天沒更新就變紅。
+        // 申報期 00:00~09:00 沒有排程（最後一班 23:50、第一班 07:50），這段只要求前一晚 21:00 以後偵測過。
+        (function() {{
+            var el = document.getElementById('monStatus');
+            if (!el) return;
+            var t = Date.parse(el.getAttribute('data-checked'));
+            if (isNaN(t)) return;
+            function check() {{
+                var now = Date.now();
+                var tw = new Date(now + 8 * 3600000);   // UTC 欄位 = 台北時間
+                var hr = tw.getUTCHours();
+                var limitH = tw.getUTCDate() <= 12 ? (hr < 9 ? hr + 3 : 3) : 24;
+                var ageH = (now - t) / 3600000;
+                if (ageH > limitH) {{
+                    var age = ageH >= 48 ? Math.floor(ageH / 24) + ' 天' : Math.floor(ageH) + ' 小時';
+                    el.textContent = '偵測逾時 ✗（' + age + '沒更新）';
+                    el.className = 'status-stale';
+                    el.title = '預期 ' + limitH + ' 小時內至少偵測一次';
+                }} else {{
+                    el.textContent = '偵測中 ✓';
+                    el.className = 'status-active';
+                    el.title = '';
+                }}
+            }}
+            check();
+            setInterval(check, 300000);
+        }})();
+        </script>
     </header>
 
     <div class="nav-links">

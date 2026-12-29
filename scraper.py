@@ -26,14 +26,15 @@ logger = logging.getLogger(__name__)
 FINMIND_API = "https://api.finmindtrade.com/api/v4/data"
 
 
-def get_stock_list() -> pd.DataFrame:
+def get_stock_list(force: bool = False, save: bool = True) -> pd.DataFrame:
     """取得所有上市、上櫃、興櫃股票清單 (從 FinMind)
     自動識別創新板股票 (industry_category == '創新板股票' 或名稱以 -創 結尾)
+    force: 不管一天快取，一定重抓；save=False: 不寫 stock_list.csv (refresh_lists.py 自己檢查筆數後再寫)
     """
     cache_path = os.path.join(DATA_DIR, "stock_list.csv")
 
     # 快取一天
-    if os.path.exists(cache_path):
+    if not force and os.path.exists(cache_path):
         mtime = os.path.getmtime(cache_path)
         if time.time() - mtime < 86400:
             return pd.read_csv(cache_path, dtype={"stock_id": str})
@@ -77,8 +78,9 @@ def get_stock_list() -> pd.DataFrame:
     # 去除重複 stock_id (保留最新日期的)
     df = df.sort_values("date", ascending=False).drop_duplicates("stock_id", keep="first")
 
-    os.makedirs(DATA_DIR, exist_ok=True)
-    df.to_csv(cache_path, index=False, encoding="utf-8-sig")
+    if save:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        df.to_csv(cache_path, index=False, encoding="utf-8-sig")
     n_twse = len(df[(df['type'] == 'twse') & (~df['is_tib'])])
     n_tpex = len(df[df['type'] == 'tpex'])
     n_emerging = len(df[df['type'] == 'emerging'])
