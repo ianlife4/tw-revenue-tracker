@@ -810,7 +810,10 @@ footer {{
                 var now = Date.now();
                 var tw = new Date(now + 8 * 3600000);   // UTC 欄位 = 台北時間
                 var hr = tw.getUTCHours();
-                var limitH = tw.getUTCDate() <= 12 ? (hr < 9 ? hr + 3 : 3) : 24;
+                var d = tw.getUTCDate();
+                // 1 日 00:00~09:00 前一天是非申報期（排程較疏），照非申報期 24 小時算
+                var filing = d <= 12 && !(d === 1 && hr < 9);
+                var limitH = filing ? (hr < 9 ? hr + 4 : 3) : 24;   // 清晨 +4：最後一班約 21:50，避免每小時 :51~:59 紅綠跳
                 var ageH = (now - t) / 3600000;
                 if (ageH > limitH) {{
                     var age = ageH >= 48 ? Math.floor(ageH / 24) + ' 天' : Math.floor(ageH) + ' 小時';

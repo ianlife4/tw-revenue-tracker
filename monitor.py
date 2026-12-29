@@ -450,7 +450,33 @@ def run_once():
         generate_period_high_report(state, current_df, full_df)
     else:
         logger.info("無資料，跳過生成 HTML")
+        _touch_realtime_checked(state)
     return state
+
+
+def _touch_realtime_checked(state: dict):
+    """2026-12-29 REV-9 審查：新月份第一家申報前 check_filings 回空表、不重產即時頁，
+    data-checked 會停在上個月最後一班，1 日起頁面誤報「偵測逾時」。
+    這裡只換 data-checked 與「最後偵測」文字，不重產整頁（期別 <title>、data-sid/rev/seen 都不動）。"""
+    import re
+    from datetime import datetime, timezone, timedelta
+    path = os.path.join(OUTPUT_DIR, "index.html")
+    if not os.path.exists(path):
+        return
+    try:
+        with open(path, encoding="utf-8", newline="") as f:
+            html = f.read()
+        now = datetime.now(timezone(timedelta(hours=8)))
+        new = re.sub(r'data-checked="[^"]*"', f'data-checked="{now.isoformat(timespec="seconds")}"', html, count=1)
+        lc = state.get("last_check", "")
+        if lc:
+            new = re.sub(r'(· 最後偵測：)[^<\n]*', lambda m: m.group(1) + lc, new, count=1)
+        if new != html:
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(new)
+            logger.info("即時頁只更新最後偵測時間（本期尚無申報）")
+    except Exception as e:
+        logger.warning(f"更新即時頁偵測時間失敗: {e}")
 
 
 def run_loop(interval_sec: int = 300):
