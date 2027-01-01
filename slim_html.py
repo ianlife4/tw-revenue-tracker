@@ -12,7 +12,8 @@
   既有月檔：python slim_html.py            # 預設只看不寫 (dry run)
            python slim_html.py --write    # 寫回 output/YYYY_MM.html
            python slim_html.py --write --only 2026_11.html
-不處理 index.html (即時頁是 html_realtime.py 產生的表格，格式不同)。
+即時頁 index.html 格式不同 (表格＋data-chart JSON)：html_realtime.py 產生時就是精簡格式；
+既有檔：python slim_html.py --realtime [--write]  (slim_realtime_html)
 """
 import os
 import re
@@ -121,8 +122,49 @@ def slim_month_html(html: str) -> tuple[str, dict]:
     return "".join(pieces), stat
 
 
+RT_JS_OLD = "            const data = JSON.parse(chartData);\n"
+RT_JS_NEW = (
+    "            // REV-5：新格式 [[年,月,營收],…]；舊格式 [{year,month,revenue}] 也照吃\n"
+    "            const data = JSON.parse(chartData).map(d => Array.isArray(d) ? { year: d[0], month: d[1], revenue: d[2] } : d);\n"
+)
+RE_RT_CHART = re.compile(r"data-chart='(\[[^']*\])'")
+
+
+def slim_realtime_html(html: str) -> tuple[str, dict]:
+    """既有即時頁 (output/index.html) 就地轉成 html_realtime.py 新版的輸出：
+    data-chart 改 [[年,月,營收],…]、前端換成兩種格式都吃的那行。其他一個字都不動
+    (<title> 期別、data-sid/rev/seen 照舊)。正常情況下一班偵測重產即時頁就是新格式，這只是補現有檔。"""
+    import json
+    from html_realtime import compact_chart_json
+    stat = {"charts": 0, "skipped": ""}
+    if RT_JS_OLD not in html:
+        stat["skipped"] = "already" if "Array.isArray(d) ? { year" in html else "js not found"
+        return html, stat
+
+    def repl(m):
+        data = json.loads(m.group(1))
+        if data and not isinstance(data[0], dict):
+            return m.group(0)
+        stat["charts"] += 1
+        return "data-chart='" + compact_chart_json(data) + "'"
+
+    new = RE_RT_CHART.sub(repl, html)
+    new = new.replace(RT_JS_OLD, RT_JS_NEW, 1)
+    return new, stat
+
+
 def main(argv):
     write = "--write" in argv
+    if "--realtime" in argv:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "index.html")
+        with open(path, encoding="utf-8", newline="") as fh:
+            html = fh.read()
+        new, st = slim_realtime_html(html)
+        print(f"index.html: {len(html.encode('utf-8')):,} -> {len(new.encode('utf-8')):,} bytes  {st}")
+        if write and new != html:
+            with open(path, "w", encoding="utf-8", newline="") as fh:
+                fh.write(new)
+        return
     only = None
     if "--only" in argv:
         only = argv[argv.index("--only") + 1]

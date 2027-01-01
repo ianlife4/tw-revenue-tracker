@@ -60,7 +60,18 @@ def _build_chart_data(stock_id: str, full_df: pd.DataFrame, rev_year: int, rev_m
             "revenue": float(row["revenue"]) if pd.notna(row["revenue"]) else 0,
         })
 
-    return json.dumps(records, ensure_ascii=False)
+    return compact_chart_json(records)
+
+
+def _num(v):
+    """3381271000.0 → 3381271000；有小數的照舊 (JSON.parse 後數值不變)。"""
+    return int(v) if isinstance(v, float) and v.is_integer() else v
+
+
+def compact_chart_json(records: list) -> str:
+    """2027-01-01 REV-5：data-chart 改存 [[年,月,營收],…]，比 {"year":…,"month":…,"revenue":…} 省約六成
+    (即時頁 12 MB 裡約 10 MB 是它)。前端 toggleDetail 兩種格式都吃。順序不動 (前端會自己排)。"""
+    return json.dumps([[r["year"], r["month"], _num(r["revenue"])] for r in records], separators=(",", ":"))
 
 
 def generate_realtime_page(state: dict, current_df: pd.DataFrame,
@@ -1055,7 +1066,8 @@ footer {{
 
         // 圖表 + 歷史表格
         try {{
-            const data = JSON.parse(chartData);
+            // REV-5：新格式 [[年,月,營收],…]；舊格式 [{{year,month,revenue}}] 也照吃
+            const data = JSON.parse(chartData).map(d => Array.isArray(d) ? {{ year: d[0], month: d[1], revenue: d[2] }} : d);
             if (data.length > 0) {{
                 // 依 year, month 排序
                 data.sort((a, b) => a.year * 100 + a.month - b.year * 100 - b.month);
