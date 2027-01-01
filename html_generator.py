@@ -2587,6 +2587,9 @@ def generate_html(df: pd.DataFrame, year: int, month: int, compare_years: int = 
         emerging_sections=emerging_sections,
         pub_sections=pub_sections,
     )
+    # 2027-01-01 REV-5：分市場面板的卡片改成佔位、載入時從「全部」面板複製 (檔案約減半，載入後 DOM 不變)
+    from slim_html import slim_month_html
+    html, _ = slim_month_html(html)
     return html
 
 
