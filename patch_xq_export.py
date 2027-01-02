@@ -12,6 +12,10 @@ sid→market),讓「全部」分頁也能正確判斷興櫃 / 排除公發。
 
 按鈕 / JS 來源同 html_generator.py: 共用模組 _xq_dsl_js。冪等 (已是最新版就 skip)。
 重跑: python patch_xq_export.py
+
+2027-01-02 REV-5 注意：月報瘦身後 (slim_html.py) 分市場面板只剩 <i data-ref> 佔位，
+第一個 </script> 是還原用的小段 script。只適用「已經有匯出按鈕與 data-market」的月檔 (目前全部都是)；
+要替更舊的檔第一次注入，先在瘦身前的版本跑，再跑 slim_html.py。
 """
 import os
 import re
