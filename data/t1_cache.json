@@ -353465,5 +353465,97 @@
     "stock_name": "毅嘉",
     "market": "sii",
     "current_filing_date": "2027-01-02"
+  },
+  "3004_12": {
+    "stock_id": "3004",
+    "historical_highs": [
+      {
+        "t_date": "2024-01-02",
+        "t_close": 86.6,
+        "t1_date": "2024-01-03",
+        "t1_close": 87.06,
+        "t1_pct": 0.53,
+        "year": 2023,
+        "month": 12,
+        "revenue": 306150000.0
+      },
+      {
+        "t_date": "2025-01-02",
+        "t_close": 87.94,
+        "t1_date": "2025-01-03",
+        "t1_close": 90.68,
+        "t1_pct": 3.12,
+        "year": 2024,
+        "month": 12,
+        "revenue": 338968000.0
+      },
+      {
+        "t_date": "2026-01-02",
+        "t_close": 107.5,
+        "t1_date": "2026-01-05",
+        "t1_close": 109.45,
+        "t1_pct": 1.82,
+        "year": 2025,
+        "month": 12,
+        "revenue": 405435000.0
+      }
+    ],
+    "avg_t1": 1.82,
+    "median_t1": 1.82,
+    "max_t1": 3.12,
+    "min_t1": 0.53,
+    "hit_rate": 100.0,
+    "count": 3,
+    "typical_filing_day": 2,
+    "cached_at": "2027-01-02T09:51:48.748208",
+    "stock_name": "豐達科",
+    "market": "sii",
+    "current_filing_date": "2027-01-02"
+  },
+  "6491_12": {
+    "stock_id": "6491",
+    "historical_highs": [
+      {
+        "t_date": "2024-01-02",
+        "t_close": 368.43,
+        "t1_date": "2024-01-03",
+        "t1_close": 355.98,
+        "t1_pct": -3.38,
+        "year": 2023,
+        "month": 12,
+        "revenue": 568419000.0
+      },
+      {
+        "t_date": "2025-01-02",
+        "t_close": 357.73,
+        "t1_date": "2025-01-03",
+        "t1_close": 361.49,
+        "t1_pct": 1.05,
+        "year": 2024,
+        "month": 12,
+        "revenue": 619995000.0
+      },
+      {
+        "t_date": "2026-01-02",
+        "t_close": 273.58,
+        "t1_date": "2026-01-05",
+        "t1_close": 270.66,
+        "t1_pct": -1.07,
+        "year": 2025,
+        "month": 12,
+        "revenue": 624853000.0
+      }
+    ],
+    "avg_t1": -1.13,
+    "median_t1": -1.07,
+    "max_t1": 1.05,
+    "min_t1": -3.38,
+    "hit_rate": 33.3,
+    "count": 3,
+    "typical_filing_day": 2,
+    "cached_at": "2027-01-02T09:51:51.036919",
+    "stock_name": "晶碩",
+    "market": "sii",
+    "current_filing_date": "2027-01-02"
   }
 }
