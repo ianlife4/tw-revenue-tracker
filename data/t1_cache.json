@@ -353419,5 +353419,51 @@
     "stock_name": "台產",
     "market": "sii",
     "current_filing_date": "2026-12-15"
+  },
+  "2402_12": {
+    "stock_id": "2402",
+    "historical_highs": [
+      {
+        "t_date": "2024-01-02",
+        "t_close": 31.73,
+        "t1_date": "2024-01-03",
+        "t1_close": 31.42,
+        "t1_pct": -0.98,
+        "year": 2023,
+        "month": 12,
+        "revenue": 691870000.0
+      },
+      {
+        "t_date": "2025-01-02",
+        "t_close": 35.32,
+        "t1_date": "2025-01-03",
+        "t1_close": 34.77,
+        "t1_pct": -1.56,
+        "year": 2024,
+        "month": 12,
+        "revenue": 791757000.0
+      },
+      {
+        "t_date": "2026-01-02",
+        "t_close": 61.19,
+        "t1_date": "2026-01-05",
+        "t1_close": 58.4,
+        "t1_pct": -4.57,
+        "year": 2025,
+        "month": 12,
+        "revenue": 912232000.0
+      }
+    ],
+    "avg_t1": -2.37,
+    "median_t1": -1.56,
+    "max_t1": -0.98,
+    "min_t1": -4.57,
+    "hit_rate": 0.0,
+    "count": 3,
+    "typical_filing_day": 2,
+    "cached_at": "2027-01-02T07:11:43.663431",
+    "stock_name": "毅嘉",
+    "market": "sii",
+    "current_filing_date": "2027-01-02"
   }
 }

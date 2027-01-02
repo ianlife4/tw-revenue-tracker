@@ -1,8 +1,19 @@
 {
   "period_year": 2026,
   "period_month": 12,
-  "stocks": {},
-  "last_check": "01-02 13:51:36",
-  "last_new_filing": "",
-  "total_filed": 0
+  "stocks": {
+    "6235": {
+      "first_seen": "01-02 15:11",
+      "market": "sii",
+      "stock_name": "華孚"
+    },
+    "2402": {
+      "first_seen": "01-02 15:11",
+      "market": "sii",
+      "stock_name": "毅嘉"
+    }
+  },
+  "last_check": "01-02 15:11:23",
+  "last_new_filing": "01-02 15:11:23",
+  "total_filed": 2
 }
